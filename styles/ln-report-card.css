@@ -92,3 +92,21 @@ body.card-canvas {
 /* Monthly slide 2 (closures + force closes) is the densest frame */
 [data-type="monthly"] .card-2 .rpt-chart { height: 165px; }
 [data-type="monthly"] .card-2 .rpt-facts dt { margin-top: 4px; }
+
+/* LN Monthly: a fixed line height, so a slide's height no longer depends on the host's fonts. With
+   line-height:normal, Segoe UI (Windows) draws every line ~16% taller than Liberation Sans/Arial (Linux): the
+   same October 2026 data fit on Linux but overflowed slide 3 by 11px on Windows (bdl-086). */
+[data-type="monthly"] .card-slide { line-height: 1.25; }
+
+/* Monthly slide 3: the two charts take the height the text leaves, so longer numbers, extra wrapped lines or
+   wider fonts shrink the charts instead of pushing the cards past the frame. Below the charts' minimum height
+   the overflow check in ln-report-card.js still refuses the slide.
+   Both cards share one row grid (subgrid: header, note, chart, facts, callout), so the charts, fact lists and
+   callouts line up across the two columns even when one side wraps to more lines. */
+[data-type="monthly"] .card-3 .rpt-grid-2 { flex: 1 1 0; min-height: 0; grid-template-rows: auto auto minmax(130px, 1fr) auto auto; row-gap: 0; }
+[data-type="monthly"] .card-3 .home-card { display: grid; grid-row: span 5; grid-template-rows: subgrid; min-height: 0; }
+[data-type="monthly"] .card-3 .card-section-header { margin-bottom: 6px; }
+[data-type="monthly"] .card-3 .home-card > .rpt-muted { margin: 0 0 2px; }
+[data-type="monthly"] .card-3 .rpt-chart-sm { min-height: 0; }
+[data-type="monthly"] .card-3 .rpt-chart-sm .rpt-chart { height: 100%; }
+[data-type="monthly"] .card-3 .rpt-callout { align-self: end; }
