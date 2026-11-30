@@ -2,6 +2,13 @@
  "schema": 1,
  "weekly": [
   {
+   "id": "2026-11-29",
+   "label": "Nov 23 – Nov 29, 2026",
+   "headline": "Net -37.74 BTC this week, above the 8-week median of -87.03 BTC",
+   "path": "data/reports/weekly/2026-11-29.json",
+   "pdf": "https://raw.githubusercontent.com/bitcoindatalabs/bdl-report-assets/main/lightning/ln_weekly_20261129.pdf"
+  },
+  {
    "id": "2026-11-22",
    "label": "Nov 16 – Nov 22, 2026",
    "headline": "Net -145.03 BTC this week: first net outflow since the week ending Nov 08",
