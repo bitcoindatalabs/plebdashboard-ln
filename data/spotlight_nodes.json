@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-11-30",
+    "day": "Monday",
+    "criterion": "Highest PlebRank",
+    "alias": "Shockwave Rider",
+    "pub_key": "03e9c99fddf5aaa60e22c166622206947b1fb14ae2926f550f837af6aa83556bb8",
+    "pleb_rank": 25,
+    "total_capacity_sats": 1248677865,
+    "total_channels": 175,
+    "total_capacity_rank": 71,
+    "total_channels_rank": 31,
+    "node_type": "",
+    "entity": "",
+    "role": "",
+    "rationale": "PlebRank #25, with 12 BTC across 175 channels.",
+    "rationale_version": 2
+  },
+  {
     "date": "2026-11-29",
     "day": "Sunday",
     "criterion": "Capacity-Weighted Degree",
@@ -490,23 +507,6 @@
     "entity": "",
     "role": "",
     "rationale": "#16 by capacity-weighted degree (channel count weighted by size), with 12 BTC across 313 channels.",
-    "rationale_version": 2
-  },
-  {
-    "date": "2026-10-31",
-    "day": "Saturday",
-    "criterion": "Hidden Gem",
-    "alias": "Absolem",
-    "pub_key": "021f1e6bdf336f7f4ebc7a585d7645ac90be3050e0dd5ab5e814d1d7bef8b897d4",
-    "pleb_rank": 108,
-    "total_capacity_sats": 130923677,
-    "total_channels": 83,
-    "total_capacity_rank": 406,
-    "total_channels_rank": 95,
-    "node_type": "",
-    "entity": "",
-    "role": "",
-    "rationale": "Drawn from PlebRank #50–#200: PlebRank #108, with 1.31 BTC across 83 channels.",
     "rationale_version": 2
   }
 ]
