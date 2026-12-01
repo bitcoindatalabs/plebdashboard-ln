@@ -1,0 +1,354 @@
+{
+ "schema": 1,
+ "type": "monthly",
+ "id": "2026-11",
+ "label": "November 2026",
+ "headline": null,
+ "period": {
+  "start": "2026-11-01",
+  "end": "2026-11-30",
+  "timezone": "UTC"
+ },
+ "baseline": {
+  "channels": 36460,
+  "capacity_btc": 3083.2,
+  "nodes": 13778,
+  "median_channel_sats": 1000000,
+  "mean_channel_sats": 8456391
+ },
+ "totals": {
+  "opened": 4810,
+  "opened_btc": 1822.07,
+  "closed": 7185,
+  "closed_btc": 1999.37,
+  "net_btc": -177.3,
+  "net_channels": -2375,
+  "median_new_channel_sats": 10000000,
+  "median_lifespan_days": 117
+ },
+ "prior_month": {
+  "net_btc": -515.08,
+  "net_channels": -1519
+ },
+ "mom_net_shift_btc": 337.78,
+ "close_types": {
+  "available": true,
+  "mutual": 4796,
+  "force": 2389,
+  "splice": 32,
+  "breach": 0,
+  "mutual_pct": 67,
+  "force_pct": 33
+ },
+ "lifespan": {
+  "median_days": 117,
+  "more_than_180d_pct": 45.7,
+  "distribution": {
+   "lt_14d": {
+    "count": 2118,
+    "pct": 29.5
+   },
+   "d15_90": {
+    "count": 1162,
+    "pct": 16.2
+   },
+   "d91_180": {
+    "count": 618,
+    "pct": 8.6
+   },
+   "gt_180d": {
+    "count": 3287,
+    "pct": 45.7
+   }
+  }
+ },
+ "force_closes": {
+  "available": true,
+  "count": 2389,
+  "btc": 98.84,
+  "force_pct": 33,
+  "breach": 0,
+  "htlc_pct": 2.1,
+  "anchor_pct": 97.4,
+  "median_fee_force_sats": 304,
+  "median_fee_mutual_sats": 236,
+  "median_sweep_blocks": 146,
+  "trend": [
+   {
+    "label": "Jun",
+    "force": 1399,
+    "mutual": 5616,
+    "force_pct": 19.9
+   },
+   {
+    "label": "Jul",
+    "force": 2106,
+    "mutual": 8044,
+    "force_pct": 20.7
+   },
+   {
+    "label": "Aug",
+    "force": 2452,
+    "mutual": 11153,
+    "force_pct": 18.0
+   },
+   {
+    "label": "Sep",
+    "force": 1540,
+    "mutual": 5467,
+    "force_pct": 22.0
+   },
+   {
+    "label": "Oct",
+    "force": 1131,
+    "mutual": 5912,
+    "force_pct": 16.1
+   },
+   {
+    "label": "Nov",
+    "force": 2389,
+    "mutual": 4796,
+    "force_pct": 33.2
+   }
+  ]
+ },
+ "taproot": {
+  "available": true,
+  "active_checked": 36400,
+  "active_taproot": 0,
+  "closes_since": 238466,
+  "taproot_closes_since": 0,
+  "since": "2021-01-01"
+ },
+ "daily_flow": {
+  "days": [
+   "01",
+   "02",
+   "03",
+   "04",
+   "05",
+   "06",
+   "07",
+   "08",
+   "09",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "17",
+   "18",
+   "19",
+   "20",
+   "21",
+   "22",
+   "23",
+   "24",
+   "25",
+   "26",
+   "27",
+   "28",
+   "29",
+   "30"
+  ],
+  "opened": [
+   135,
+   205,
+   154,
+   239,
+   171,
+   159,
+   173,
+   128,
+   125,
+   208,
+   139,
+   204,
+   159,
+   172,
+   196,
+   162,
+   108,
+   147,
+   154,
+   146,
+   140,
+   139,
+   135,
+   127,
+   160,
+   119,
+   144,
+   219,
+   133,
+   210
+  ],
+  "closed": [
+   193,
+   226,
+   172,
+   166,
+   169,
+   147,
+   159,
+   2205,
+   120,
+   216,
+   164,
+   293,
+   166,
+   156,
+   185,
+   232,
+   147,
+   212,
+   204,
+   175,
+   225,
+   119,
+   157,
+   130,
+   161,
+   141,
+   101,
+   152,
+   142,
+   150
+  ],
+  "total_opened": 4810,
+  "total_closed": 7185
+ },
+ "trailing_6m": [
+  {
+   "label": "Jun",
+   "year_month": "2026-06",
+   "net_btc": -236.06,
+   "opened_btc": 2313.62,
+   "closed_btc": 2549.68,
+   "close_source": "onchain"
+  },
+  {
+   "label": "Jul",
+   "year_month": "2026-07",
+   "net_btc": -301.1,
+   "opened_btc": 2830.78,
+   "closed_btc": 3131.88,
+   "close_source": "onchain"
+  },
+  {
+   "label": "Aug",
+   "year_month": "2026-08",
+   "net_btc": -562.32,
+   "opened_btc": 2403.49,
+   "closed_btc": 2965.81,
+   "close_source": "onchain"
+  },
+  {
+   "label": "Sep",
+   "year_month": "2026-09",
+   "net_btc": -31.0,
+   "opened_btc": 1982.68,
+   "closed_btc": 2013.68,
+   "close_source": "onchain"
+  },
+  {
+   "label": "Oct",
+   "year_month": "2026-10",
+   "net_btc": -515.08,
+   "opened_btc": 2395.09,
+   "closed_btc": 2910.17,
+   "close_source": "onchain"
+  },
+  {
+   "label": "Nov",
+   "year_month": "2026-11",
+   "net_btc": -177.3,
+   "opened_btc": 1822.07,
+   "closed_btc": 1999.37,
+   "close_source": "onchain"
+  }
+ ],
+ "channel_tiers": {
+  "freeway": {
+   "label": "Freeway (> 1 BTC)",
+   "count": 429,
+   "count_pct": 1.2,
+   "capacity_btc": 1158.54,
+   "capacity_pct": 37.6,
+   "monthly_opened_count": 351,
+   "monthly_opened_btc": 807.66,
+   "monthly_closed_count": 414,
+   "monthly_closed_btc": 976.17,
+   "monthly_net_count": -63,
+   "monthly_net_btc": -168.51
+  },
+  "highway": {
+   "label": "Highway (> 5M sats to 1 BTC)",
+   "count": 7584,
+   "count_pct": 20.8,
+   "capacity_btc": 1554.47,
+   "capacity_pct": 50.4,
+   "monthly_opened_count": 2394,
+   "monthly_opened_btc": 967.01,
+   "monthly_closed_count": 2468,
+   "monthly_closed_btc": 974.36,
+   "monthly_net_count": -74,
+   "monthly_net_btc": -7.35
+  },
+  "my_way": {
+   "label": "My Way (≤ 5M sats)",
+   "count": 28447,
+   "count_pct": 78.0,
+   "capacity_btc": 370.19,
+   "capacity_pct": 12.0,
+   "monthly_opened_count": 2065,
+   "monthly_opened_btc": 47.29,
+   "monthly_closed_count": 4303,
+   "monthly_closed_btc": 48.62,
+   "monthly_net_count": -2238,
+   "monthly_net_btc": -1.33
+  }
+ },
+ "node_tiers": {
+  "powerhouses": {
+   "label": "Powerhouses (> 5 BTC)",
+   "count": 166,
+   "count_pct": 1.2,
+   "capacity_btc": 4961.6,
+   "capacity_pct": 80.5
+  },
+  "pillars": {
+   "label": "Pillars (> 0.1 to 5 BTC)",
+   "count": 1501,
+   "count_pct": 10.9,
+   "capacity_btc": 1069.1,
+   "capacity_pct": 17.3
+  },
+  "plebs": {
+   "label": "Plebs (≤ 0.1 BTC)",
+   "count": 12111,
+   "count_pct": 87.9,
+   "capacity_btc": 135.7,
+   "capacity_pct": 2.2
+  },
+  "monthly_new_nodes": 186
+ },
+ "largest_channel": {
+  "short_channel_id": "974556x1443x0",
+  "capacity_sats": 800000000,
+  "node1": {
+   "pub": "021c97a90a411ff2b10dc2a8e32de2f29d2fa49d41bfbb52bd416e460db0747d0d",
+   "name": "LOOP"
+  },
+  "node2": {
+   "pub": "03a93b87bf9f052b8e862d51ebbac4ce5e97b5f4137563cd5128548d7f5978dda9",
+   "name": "cyberdyne.sh"
+  }
+ },
+ "assets": {
+  "pdf": "https://raw.githubusercontent.com/bitcoindatalabs/bdl-report-assets/main/lightning/ln_monthly_digest_202611.pdf"
+ },
+ "generated_at": "2026-12-01T18:00:38+00:00"
+}

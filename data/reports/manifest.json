@@ -65,5 +65,13 @@
    "pdf": "https://raw.githubusercontent.com/bitcoindatalabs/bdl-report-assets/main/lightning/ln_weekly_20261004.pdf"
   }
  ],
- "monthly": []
+ "monthly": [
+  {
+   "id": "2026-11",
+   "label": "November 2026",
+   "headline": null,
+   "path": "data/reports/monthly/2026-11.json",
+   "pdf": "https://raw.githubusercontent.com/bitcoindatalabs/bdl-report-assets/main/lightning/ln_monthly_digest_202611.pdf"
+  }
+ ]
 }
