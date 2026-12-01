@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-01",
+    "day": "Tuesday",
+    "criterion": "Biggest New Node",
+    "alias": "OrdinaryTreasure",
+    "pub_key": "0346307b70bf20a127288eb1a9247bbc452b220d8b2bf2e29b6e4a6055cda65681",
+    "pleb_rank": 1252,
+    "total_capacity_sats": 341000000,
+    "total_channels": 10,
+    "total_capacity_rank": 215,
+    "total_channels_rank": 757,
+    "node_type": "",
+    "entity": "",
+    "role": "",
+    "rationale": "#1 by capacity among 41 nodes first seen in the last 7 days (Nov 25): 3.41 BTC across 10 channels.",
+    "rationale_version": 2
+  },
+  {
     "date": "2026-11-30",
     "day": "Monday",
     "criterion": "Highest PlebRank",
@@ -490,23 +507,6 @@
     "entity": "",
     "role": "",
     "rationale": "PlebRank #17, with 17 BTC across 287 channels.",
-    "rationale_version": 2
-  },
-  {
-    "date": "2026-11-01",
-    "day": "Sunday",
-    "criterion": "Capacity-Weighted Degree",
-    "alias": "🇨🇭Vix18",
-    "pub_key": "03d32e5618df518e911e2c0bf4686e9d236ae9ab0afd442f0a5de28b74d64338b3",
-    "pleb_rank": 16,
-    "total_capacity_sats": 1160701337,
-    "total_channels": 313,
-    "total_capacity_rank": 82,
-    "total_channels_rank": 19,
-    "node_type": "",
-    "entity": "",
-    "role": "",
-    "rationale": "#16 by capacity-weighted degree (channel count weighted by size), with 12 BTC across 313 channels.",
     "rationale_version": 2
   }
 ]
