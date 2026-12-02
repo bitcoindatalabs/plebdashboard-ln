@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-02",
+    "day": "Wednesday",
+    "criterion": "Channel Momentum",
+    "alias": "🌽🦄🌽",
+    "pub_key": "0337694505123a12a8fadd95523dcc235898ad3b80a06e4a63ca26fed68dd0d17c",
+    "pleb_rank": 38,
+    "total_capacity_sats": 655879307,
+    "total_channels": 160,
+    "total_capacity_rank": 130,
+    "total_channels_rank": 37,
+    "node_type": "",
+    "entity": "",
+    "role": "",
+    "rationale": "Endpoint of 44 still-open channels funded in the last 7 days, #2 across the network.",
+    "rationale_version": 2
+  },
+  {
     "date": "2026-12-01",
     "day": "Tuesday",
     "criterion": "Biggest New Node",
@@ -490,23 +507,6 @@
     "entity": "",
     "role": "",
     "rationale": "#1 by capacity among 45 nodes first seen in the last 7 days (Nov 02): 21.4M sats across 3 channels.",
-    "rationale_version": 2
-  },
-  {
-    "date": "2026-11-02",
-    "day": "Monday",
-    "criterion": "Highest PlebRank",
-    "alias": "Babylon-4a",
-    "pub_key": "0340cfadaa3324e0dd176a9969be050114278f93260e1b6333bd2a2a2ea03c64a3",
-    "pleb_rank": 17,
-    "total_capacity_sats": 1694800305,
-    "total_channels": 287,
-    "total_capacity_rank": 60,
-    "total_channels_rank": 20,
-    "node_type": "",
-    "entity": "",
-    "role": "",
-    "rationale": "PlebRank #17, with 17 BTC across 287 channels.",
     "rationale_version": 2
   }
 ]
