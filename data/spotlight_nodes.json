@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-03",
+    "day": "Thursday",
+    "criterion": "Centrality Bridge",
+    "alias": "LightningBold",
+    "pub_key": "0210c09f2140690486dbb99bdacaecbb917aa23214d451e42bee0aafed1956ef14",
+    "pleb_rank": 222,
+    "total_capacity_sats": 31137960,
+    "total_channels": 39,
+    "total_capacity_rank": 875,
+    "total_channels_rank": 236,
+    "node_type": "",
+    "entity": "",
+    "role": "",
+    "rationale": "Betweenness centrality rank #15: lies on many shortest payment paths between other nodes.",
+    "rationale_version": 2
+  },
+  {
     "date": "2026-12-02",
     "day": "Wednesday",
     "criterion": "Channel Momentum",
@@ -490,23 +507,6 @@
     "entity": "Zap / Strike",
     "role": "",
     "rationale": "Endpoint of 25 still-open channels funded in the last 7 days, #9 across the network.",
-    "rationale_version": 2
-  },
-  {
-    "date": "2026-11-03",
-    "day": "Tuesday",
-    "criterion": "Biggest New Node",
-    "alias": "hermes-node-2",
-    "pub_key": "0257b14253bc9045181adaf9f32afd3f4087e413cdf0d7fc3e11548aacfd1fdb74",
-    "pleb_rank": 1805,
-    "total_capacity_sats": 21400000,
-    "total_channels": 3,
-    "total_capacity_rank": 1064,
-    "total_channels_rank": 1876,
-    "node_type": "",
-    "entity": "",
-    "role": "",
-    "rationale": "#1 by capacity among 45 nodes first seen in the last 7 days (Nov 02): 21.4M sats across 3 channels.",
     "rationale_version": 2
   }
 ]
