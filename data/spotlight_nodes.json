@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-05",
+    "day": "Saturday",
+    "criterion": "Hidden Gem",
+    "alias": "LightningCoins⚡",
+    "pub_key": "03bd6d28432d67effa2b2b89dd5fd68697940e8a8f2fbb84aaae90d584295b03bf",
+    "pleb_rank": 107,
+    "total_capacity_sats": 614742672,
+    "total_channels": 51,
+    "total_capacity_rank": 139,
+    "total_channels_rank": 165,
+    "node_type": "",
+    "entity": "",
+    "role": "",
+    "rationale": "Drawn from PlebRank #50–#200: PlebRank #107, with 6.15 BTC across 51 channels.",
+    "rationale_version": 2
+  },
+  {
     "date": "2026-12-04",
     "day": "Friday",
     "criterion": "Capacity Whale",
@@ -490,23 +507,6 @@
     "entity": "1sats.com⚡️lsp.flashsats.xyz",
     "role": "",
     "rationale": "#15 by capacity, with 85 BTC across 176 channels.",
-    "rationale_version": 2
-  },
-  {
-    "date": "2026-11-05",
-    "day": "Thursday",
-    "criterion": "Centrality Bridge",
-    "alias": "wintermute",
-    "pub_key": "033cb44383ff35fa04035ad2fa6298a5d7f9e56e2d47c0d8d86692505397f24104",
-    "pleb_rank": 444,
-    "total_capacity_sats": 21663386,
-    "total_channels": 14,
-    "total_capacity_rank": 1060,
-    "total_channels_rank": 610,
-    "node_type": "",
-    "entity": "",
-    "role": "",
-    "rationale": "Betweenness centrality rank #8: lies on many shortest payment paths between other nodes.",
     "rationale_version": 2
   }
 ]
