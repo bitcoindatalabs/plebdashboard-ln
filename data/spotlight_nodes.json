@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-06",
+    "day": "Sunday",
+    "criterion": "Capacity-Weighted Degree",
+    "alias": "VIVA",
+    "pub_key": "02f6155b106a9f92a13738833ec7e25da58fab1fdef3ac085571c3984bb277d547",
+    "pleb_rank": 26,
+    "total_capacity_sats": 1638256656,
+    "total_channels": 173,
+    "total_capacity_rank": 60,
+    "total_channels_rank": 32,
+    "node_type": "",
+    "entity": "",
+    "role": "",
+    "rationale": "#28 by capacity-weighted degree (channel count weighted by size), with 16 BTC across 173 channels.",
+    "rationale_version": 2
+  },
+  {
     "date": "2026-12-05",
     "day": "Saturday",
     "criterion": "Hidden Gem",
@@ -490,23 +507,6 @@
     "entity": "",
     "role": "",
     "rationale": "Drawn from PlebRank #50–#200: PlebRank #132, with 2.31 BTC across 44 channels.",
-    "rationale_version": 2
-  },
-  {
-    "date": "2026-11-06",
-    "day": "Friday",
-    "criterion": "Capacity Whale",
-    "alias": "1sats.com⚡️lsp.flashsats.xyz",
-    "pub_key": "02e4971e61a3f55718ae31e2eed19aaf2e32caf3eb5ef5ff03e01aa3ada8907e78",
-    "pleb_rank": 29,
-    "total_capacity_sats": 8518683996,
-    "total_channels": 176,
-    "total_capacity_rank": 15,
-    "total_channels_rank": 34,
-    "node_type": "LSP",
-    "entity": "1sats.com⚡️lsp.flashsats.xyz",
-    "role": "",
-    "rationale": "#15 by capacity, with 85 BTC across 176 channels.",
     "rationale_version": 2
   }
 ]
