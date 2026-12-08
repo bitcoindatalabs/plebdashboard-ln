@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-08",
+    "day": "Tuesday",
+    "criterion": "Biggest New Node",
+    "alias": "Hydranode-lnd",
+    "pub_key": "02a8d06987eae7c2a1ed96eba5a97e690173219d20f2e504d2ab02a3d7b7ffbb4d",
+    "pleb_rank": 1964,
+    "total_capacity_sats": 41948649,
+    "total_channels": 3,
+    "total_capacity_rank": 762,
+    "total_channels_rank": 1778,
+    "node_type": "",
+    "entity": "",
+    "role": "",
+    "rationale": "#1 by capacity among 37 nodes first seen in the last 7 days (Dec 01): 41.9M sats across 3 channels.",
+    "rationale_version": 2
+  },
+  {
     "date": "2026-12-07",
     "day": "Monday",
     "criterion": "Highest PlebRank",
@@ -490,23 +507,6 @@
     "entity": "Torq / allNice",
     "role": "",
     "rationale": "PlebRank #19, with 46 BTC across 219 channels.",
-    "rationale_version": 2
-  },
-  {
-    "date": "2026-11-08",
-    "day": "Sunday",
-    "criterion": "Capacity-Weighted Degree",
-    "alias": "xmrk reloaded",
-    "pub_key": "02cad4ec4c8b0dc2c7035a1898f979c8c7169bdff74e01ad6ca7aea59d85c59e8b",
-    "pleb_rank": 20,
-    "total_capacity_sats": 1862299112,
-    "total_channels": 223,
-    "total_capacity_rank": 55,
-    "total_channels_rank": 25,
-    "node_type": "",
-    "entity": "",
-    "role": "",
-    "rationale": "#21 by capacity-weighted degree (channel count weighted by size), with 19 BTC across 223 channels.",
     "rationale_version": 2
   }
 ]
