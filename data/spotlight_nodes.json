@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-09",
+    "day": "Wednesday",
+    "criterion": "Channel Momentum",
+    "alias": "River Financial 1",
+    "pub_key": "03037dc08e9ac63b82581f79b662a4d0ceca8a8ca162b1af3551595b8f2d97b70a",
+    "pleb_rank": 163,
+    "total_capacity_sats": 1795670000,
+    "total_channels": 41,
+    "total_capacity_rank": 52,
+    "total_channels_rank": 217,
+    "node_type": "Wallet,Exchange",
+    "entity": "River Financial",
+    "role": "",
+    "rationale": "Endpoint of 25 still-open channels funded in the last 7 days, #9 across the network.",
+    "rationale_version": 2
+  },
+  {
     "date": "2026-12-08",
     "day": "Tuesday",
     "criterion": "Biggest New Node",
@@ -490,23 +507,6 @@
     "entity": "",
     "role": "",
     "rationale": "#1 by capacity among 44 nodes first seen in the last 7 days (Nov 06): 1.2 BTC across 6 channels.",
-    "rationale_version": 2
-  },
-  {
-    "date": "2026-11-09",
-    "day": "Monday",
-    "criterion": "Highest PlebRank",
-    "alias": "allNice | torq.co | second.tech",
-    "pub_key": "0326e692c455dd554c709bbb470b0ca7e0bb04152f777d1445fd0bf3709a2833a3",
-    "pleb_rank": 19,
-    "total_capacity_sats": 4630616525,
-    "total_channels": 219,
-    "total_capacity_rank": 26,
-    "total_channels_rank": 25,
-    "node_type": "LSP",
-    "entity": "Torq / allNice",
-    "role": "",
-    "rationale": "PlebRank #19, with 46 BTC across 219 channels.",
     "rationale_version": 2
   }
 ]
