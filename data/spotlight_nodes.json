@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-10",
+    "day": "Thursday",
+    "criterion": "Centrality Bridge",
+    "alias": "MUTATRUM",
+    "pub_key": "038bcc6471941c7d6c14a8ce5b7159d8f73a3a0bb9a93e8896bcb892e14552658a",
+    "pleb_rank": 34,
+    "total_capacity_sats": 479839323,
+    "total_channels": 138,
+    "total_capacity_rank": 170,
+    "total_channels_rank": 45,
+    "node_type": "",
+    "entity": "",
+    "role": "",
+    "rationale": "Betweenness centrality rank #17: lies on many shortest payment paths between other nodes.",
+    "rationale_version": 2
+  },
+  {
     "date": "2026-12-09",
     "day": "Wednesday",
     "criterion": "Channel Momentum",
@@ -490,23 +507,6 @@
     "entity": "Blink",
     "role": "",
     "rationale": "Endpoint of 23 still-open channels funded in the last 7 days, #11 across the network.",
-    "rationale_version": 2
-  },
-  {
-    "date": "2026-11-10",
-    "day": "Tuesday",
-    "criterion": "Biggest New Node",
-    "alias": "LOOP",
-    "pub_key": "028437e6d6fd03a9a5c6b7feee583cea6e4d22da35cf6f761533b1876e9ffcfeb3",
-    "pleb_rank": 1340,
-    "total_capacity_sats": 120000000,
-    "total_channels": 6,
-    "total_capacity_rank": 422,
-    "total_channels_rank": 1137,
-    "node_type": "",
-    "entity": "",
-    "role": "",
-    "rationale": "#1 by capacity among 44 nodes first seen in the last 7 days (Nov 06): 1.2 BTC across 6 channels.",
     "rationale_version": 2
   }
 ]
