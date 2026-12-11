@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-11",
+    "day": "Friday",
+    "criterion": "Capacity Whale",
+    "alias": "dinosaur-border",
+    "pub_key": "036da580b507d05360ec76385b67641fbcfccb451cc23d1e37b6d77cd5853da723",
+    "pleb_rank": 1457,
+    "total_capacity_sats": 5887175953,
+    "total_channels": 9,
+    "total_capacity_rank": 20,
+    "total_channels_rank": 811,
+    "node_type": "",
+    "entity": "",
+    "role": "",
+    "rationale": "#20 by capacity, with 59 BTC across 9 channels.",
+    "rationale_version": 2
+  },
+  {
     "date": "2026-12-10",
     "day": "Thursday",
     "criterion": "Centrality Bridge",
@@ -490,23 +507,6 @@
     "entity": "",
     "role": "",
     "rationale": "Betweenness centrality rank #6: lies on many shortest payment paths between other nodes.",
-    "rationale_version": 2
-  },
-  {
-    "date": "2026-11-11",
-    "day": "Wednesday",
-    "criterion": "Channel Momentum",
-    "alias": "routing.blinkbtc.com",
-    "pub_key": "02dfb4c1dd59216fa6a28d0f012e188516f63517db68c4e4b82c3af41343a05bc4",
-    "pleb_rank": 36,
-    "total_capacity_sats": 3511564214,
-    "total_channels": 133,
-    "total_capacity_rank": 34,
-    "total_channels_rank": 48,
-    "node_type": "Wallet,Payment",
-    "entity": "Blink",
-    "role": "",
-    "rationale": "Endpoint of 23 still-open channels funded in the last 7 days, #11 across the network.",
     "rationale_version": 2
   }
 ]
