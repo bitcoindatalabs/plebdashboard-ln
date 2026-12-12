@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-12",
+    "day": "Saturday",
+    "criterion": "Hidden Gem",
+    "alias": "Rust-eze (now BoltTrustiC)",
+    "pub_key": "03e81689bfd18d0accb28d720ed222209b1a5f2c6825308772beac75b1fe35d491",
+    "pleb_rank": 192,
+    "total_capacity_sats": 622087848,
+    "total_channels": 55,
+    "total_capacity_rank": 138,
+    "total_channels_rank": 145,
+    "node_type": "",
+    "entity": "",
+    "role": "",
+    "rationale": "Drawn from PlebRank #50–#200: PlebRank #192, with 6.22 BTC across 55 channels.",
+    "rationale_version": 2
+  },
+  {
     "date": "2026-12-11",
     "day": "Friday",
     "criterion": "Capacity Whale",
@@ -490,23 +507,6 @@
     "entity": "Lightning Labs (Loop)",
     "role": "",
     "rationale": "#15 by capacity, with 82 BTC across 59 channels.",
-    "rationale_version": 2
-  },
-  {
-    "date": "2026-11-12",
-    "day": "Thursday",
-    "criterion": "Centrality Bridge",
-    "alias": "ZippyD",
-    "pub_key": "026b73b3ff65200026db80c580fa5004e79db4e13cffbcdd37cbff84bd5e16bfcd",
-    "pleb_rank": 1330,
-    "total_capacity_sats": 690000,
-    "total_channels": 6,
-    "total_capacity_rank": 4230,
-    "total_channels_rank": 1273,
-    "node_type": "",
-    "entity": "",
-    "role": "",
-    "rationale": "Betweenness centrality rank #6: lies on many shortest payment paths between other nodes.",
     "rationale_version": 2
   }
 ]
