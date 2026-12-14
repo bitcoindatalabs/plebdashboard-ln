@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-14",
+    "day": "Monday",
+    "criterion": "Highest PlebRank",
+    "alias": "WCC-BOUNCER",
+    "pub_key": "02f4c77dcf12255ccf705c18b8d6b95e4f884910bf61e8aa21242607193a79da1b",
+    "pleb_rank": 28,
+    "total_capacity_sats": 1226017308,
+    "total_channels": 160,
+    "total_capacity_rank": 72,
+    "total_channels_rank": 38,
+    "node_type": "",
+    "entity": "",
+    "role": "",
+    "rationale": "PlebRank #28, with 12 BTC across 160 channels.",
+    "rationale_version": 2
+  },
+  {
     "date": "2026-12-12",
     "day": "Saturday",
     "criterion": "Hidden Gem",
@@ -490,23 +507,6 @@
     "entity": "",
     "role": "",
     "rationale": "Drawn from PlebRank #50–#200: PlebRank #122, with 4.87 BTC across 42 channels.",
-    "rationale_version": 2
-  },
-  {
-    "date": "2026-11-13",
-    "day": "Friday",
-    "criterion": "Capacity Whale",
-    "alias": "LOOP",
-    "pub_key": "021c97a90a411ff2b10dc2a8e32de2f29d2fa49d41bfbb52bd416e460db0747d0d",
-    "pleb_rank": 296,
-    "total_capacity_sats": 8150069438,
-    "total_channels": 59,
-    "total_capacity_rank": 15,
-    "total_channels_rank": 143,
-    "node_type": "LSP",
-    "entity": "Lightning Labs (Loop)",
-    "role": "",
-    "rationale": "#15 by capacity, with 82 BTC across 59 channels.",
     "rationale_version": 2
   }
 ]
