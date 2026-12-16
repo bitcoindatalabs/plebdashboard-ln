@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-16",
+    "day": "Wednesday",
+    "criterion": "Channel Momentum",
+    "alias": "Megalithic.me",
+    "pub_key": "0322d0e43b3d92d30ed187f4e101a9a9605c3ee5fc9721e6dac3ce3d7732fbb13e",
+    "pleb_rank": 61,
+    "total_capacity_sats": 4660667086,
+    "total_channels": 107,
+    "total_capacity_rank": 25,
+    "total_channels_rank": 62,
+    "node_type": "LSP,Routing",
+    "entity": "Megalithic.me",
+    "role": "",
+    "rationale": "Endpoint of 39 still-open channels funded in the last 7 days, #3 across the network.",
+    "rationale_version": 2
+  },
+  {
     "date": "2026-12-15",
     "day": "Tuesday",
     "criterion": "Biggest New Node",
@@ -490,23 +507,6 @@
     "entity": "BitGo",
     "role": "",
     "rationale": "PlebRank #19, with 15 BTC across 190 channels.",
-    "rationale_version": 2
-  },
-  {
-    "date": "2026-11-15",
-    "day": "Sunday",
-    "criterion": "Capacity-Weighted Degree",
-    "alias": "CoinPayments",
-    "pub_key": "03afa7a8196dbca763ee6f9a34b634a7adc03f154e5d6979fe654db5606b5fb2b1",
-    "pleb_rank": 21,
-    "total_capacity_sats": 875597948,
-    "total_channels": 255,
-    "total_capacity_rank": 105,
-    "total_channels_rank": 21,
-    "node_type": "",
-    "entity": "",
-    "role": "",
-    "rationale": "#20 by capacity-weighted degree (channel count weighted by size), with 8.76 BTC across 255 channels.",
     "rationale_version": 2
   }
 ]
