@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-17",
+    "day": "Thursday",
+    "criterion": "Centrality Bridge",
+    "alias": "🚀🌑 BOLTENING.club",
+    "pub_key": "02529db69fd2ebd3126fb66fafa234fc3544477a23d509fe93ed229bb0e92e4fb8",
+    "pleb_rank": 220,
+    "total_capacity_sats": 116806281,
+    "total_channels": 79,
+    "total_capacity_rank": 414,
+    "total_channels_rank": 99,
+    "node_type": "",
+    "entity": "",
+    "role": "",
+    "rationale": "Betweenness centrality rank #19: lies on many shortest payment paths between other nodes.",
+    "rationale_version": 2
+  },
+  {
     "date": "2026-12-16",
     "day": "Wednesday",
     "criterion": "Channel Momentum",
@@ -490,23 +507,6 @@
     "entity": "",
     "role": "",
     "rationale": "#1 by capacity among 31 nodes first seen in the last 7 days (Nov 15): 20M sats across 2 channels.",
-    "rationale_version": 2
-  },
-  {
-    "date": "2026-11-16",
-    "day": "Monday",
-    "criterion": "Highest PlebRank",
-    "alias": "BitGo Routing Node",
-    "pub_key": "02757afbc23eafd8c8ffb02fbf92c8ee6bcceb29fbff4d12087f8191a49dc57ef4",
-    "pleb_rank": 19,
-    "total_capacity_sats": 1530276627,
-    "total_channels": 190,
-    "total_capacity_rank": 65,
-    "total_channels_rank": 28,
-    "node_type": "Exchange,Payment",
-    "entity": "BitGo",
-    "role": "",
-    "rationale": "PlebRank #19, with 15 BTC across 190 channels.",
     "rationale_version": 2
   }
 ]
