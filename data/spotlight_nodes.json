@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-18",
+    "day": "Friday",
+    "criterion": "Capacity Whale",
+    "alias": "The Continental",
+    "pub_key": "03c157946cc1cd376b929e36006e645fae490b1b1d4156b40db804e01b4bda48cd",
+    "pleb_rank": 101,
+    "total_capacity_sats": 5273411723,
+    "total_channels": 116,
+    "total_capacity_rank": 21,
+    "total_channels_rank": 56,
+    "node_type": "Routing",
+    "entity": "",
+    "role": "",
+    "rationale": "#21 by capacity, with 53 BTC across 116 channels.",
+    "rationale_version": 2
+  },
+  {
     "date": "2026-12-17",
     "day": "Thursday",
     "criterion": "Centrality Bridge",
@@ -490,23 +507,6 @@
     "entity": "",
     "role": "",
     "rationale": "Endpoint of 26 still-open channels funded in the last 7 days, #9 across the network.",
-    "rationale_version": 2
-  },
-  {
-    "date": "2026-11-17",
-    "day": "Tuesday",
-    "criterion": "Biggest New Node",
-    "alias": "02dac43a6387…",
-    "pub_key": "02dac43a63875b4165392d3f7f0782e97fd6ab2d30221d9a89abfa4ea337498d2e",
-    "pleb_rank": 2608,
-    "total_capacity_sats": 19960606,
-    "total_channels": 2,
-    "total_capacity_rank": 1087,
-    "total_channels_rank": 2400,
-    "node_type": "",
-    "entity": "",
-    "role": "",
-    "rationale": "#1 by capacity among 31 nodes first seen in the last 7 days (Nov 15): 20M sats across 2 channels.",
     "rationale_version": 2
   }
 ]
