@@ -1,42 +1,33 @@
 {
   "schema": 1,
   "type": "daily_snapshot",
-  "target_date": "2026-12-16",
-  "as_of": "2026-12-16",
+  "target_date": "2026-12-17",
+  "as_of": "2026-12-17",
   "date_range": {
-    "start": "2026-12-10",
-    "end": "2026-12-16",
-    "start_formatted": "Dec 10",
-    "end_formatted": "Dec 16, 2026"
+    "start": "2026-12-11",
+    "end": "2026-12-17",
+    "start_formatted": "Dec 11",
+    "end_formatted": "Dec 17, 2026"
   },
   "metrics": {
     "active_nodes": 13690,
-    "delta_nodes_7d": 34,
-    "delta_nodes_24h": 4,
-    "active_channels": 35882,
-    "delta_channels_7d": -273,
-    "delta_channels_24h": 13,
-    "total_capacity_sats": 299925000000,
-    "total_capacity_btc": 2999.25,
-    "delta_capacity_btc_7d": -42.74,
-    "delta_capacity_btc_24h": 2.53,
+    "delta_nodes_7d": 33,
+    "delta_nodes_24h": 5,
+    "active_channels": 35890,
+    "delta_channels_7d": -199,
+    "delta_channels_24h": 7,
+    "total_capacity_sats": 301003000000,
+    "total_capacity_btc": 3010.03,
+    "delta_capacity_btc_7d": -42.43,
+    "delta_capacity_btc_24h": 10.79,
     "median_channel_capacity_sats": 1000000,
-    "new_nodes_7d": 34,
-    "new_channels_7d": 1206,
-    "closed_channels_7d": 1479,
-    "new_channels_24h": 148,
-    "closed_channels_24h": 135
+    "new_nodes_7d": 33,
+    "new_channels_7d": 1164,
+    "closed_channels_7d": 1363,
+    "new_channels_24h": 162,
+    "closed_channels_24h": 155
   },
   "daily_breakdown": [
-    {
-      "date": "2026-12-10",
-      "date_formatted": "Dec 10",
-      "new_channels": 204,
-      "closed_channels": 271,
-      "capacity_added_btc": 124.9,
-      "capacity_closed_btc": 114.42,
-      "net_capacity_btc": 10.48
-    },
     {
       "date": "2026-12-11",
       "date_formatted": "Dec 11",
@@ -90,33 +81,18 @@
       "capacity_added_btc": 44.88,
       "capacity_closed_btc": 42.35,
       "net_capacity_btc": 2.53
+    },
+    {
+      "date": "2026-12-17",
+      "date_formatted": "Dec 17",
+      "new_channels": 162,
+      "closed_channels": 155,
+      "capacity_added_btc": 48.8,
+      "capacity_closed_btc": 38.01,
+      "net_capacity_btc": 10.79
     }
   ],
   "top_5_channels": [
-    {
-      "node1_pub": "02c91d6aa51aa940608b497b6beebcb1aec05be3c47704b682b3889424679ca490",
-      "node2_pub": "036da580b507d05360ec76385b67641fbcfccb451cc23d1e37b6d77cd5853da723",
-      "node1_alias": "LNBiG [Hub-3]",
-      "node2_alias": "dinosaur-border",
-      "capacity": 745298976,
-      "block_tx_output_short_id": "979551x1182x1"
-    },
-    {
-      "node1_pub": "034ea80f8b148c750463546bd999bf7321a0e6dfc60aaf84bd0400a2e8d376c0d5",
-      "node2_pub": "036da580b507d05360ec76385b67641fbcfccb451cc23d1e37b6d77cd5853da723",
-      "node1_alias": "LNBϟG [Hub-1]",
-      "node2_alias": "dinosaur-border",
-      "capacity": 719488010,
-      "block_tx_output_short_id": "979549x3002x0"
-    },
-    {
-      "node1_pub": "033e9ce4e8f0e68f7db49ffb6b9eecc10605f3f3fcb3c630545887749ab515b9c7",
-      "node2_pub": "036da580b507d05360ec76385b67641fbcfccb451cc23d1e37b6d77cd5853da723",
-      "node1_alias": "LNBiG [Hub-2]",
-      "node2_alias": "dinosaur-border",
-      "capacity": 676354734,
-      "block_tx_output_short_id": "979550x2094x0"
-    },
     {
       "node1_pub": "027cd974e47086291bb8a5b0160a889c738f2712a703b8ea939985fd16f3aae67e",
       "node2_pub": "03c8e5f583585cac1de2b7503a6ccd3c12ba477cfd139cd4905be504c2f48e86bd",
@@ -126,13 +102,37 @@
       "block_tx_output_short_id": "980448x1817x0"
     },
     {
+      "node1_pub": "02a98e8c590a1b5602049d6b21d8f4c8861970aa310762f42eae1b2be88372e924",
+      "node2_pub": "034b3ecd8d87edf1e13aa23cb34c4f719d2faeeeae10010d44d91f5e432c8e4b5e",
+      "node1_alias": "02a98e8c59...",
+      "node2_alias": "PaidlyInteractive2⚡",
+      "capacity": 273954644,
+      "block_tx_output_short_id": "980542x2655x0"
+    },
+    {
+      "node1_pub": "034ea80f8b148c750463546bd999bf7321a0e6dfc60aaf84bd0400a2e8d376c0d5",
+      "node2_pub": "03ddf6eddb90fcdf7205f709e1ba2c21f4886a46e7a1efe5afd5c6fe310b3a965c",
+      "node1_alias": "LNBϟG [Hub-1]",
+      "node2_alias": "big_boss_node",
+      "capacity": 250806168,
+      "block_tx_output_short_id": "980147x1307x1"
+    },
+    {
       "node1_pub": "021c97a90a411ff2b10dc2a8e32de2f29d2fa49d41bfbb52bd416e460db0747d0d",
-      "node2_pub": "02f31f23d87a366e5ed28f72546193f85cba1073b7386eafd53b0d349df79ee6f1",
+      "node2_pub": "0323a74fbd280d757cdd8c04513d302077089f3205db62963d0dea468c6424d231",
       "node1_alias": "LOOP",
-      "node2_alias": "Uncle Jim's Node",
-      "capacity": 365105189,
-      "block_tx_output_short_id": "979586x2049x1"
+      "node2_alias": "LudwigTheAustrian",
+      "capacity": 225000000,
+      "block_tx_output_short_id": "979694x3171x1"
+    },
+    {
+      "node1_pub": "039174f846626c6053ba80f5443d0db33da384f1dde135bf7080ba1eec465019c3",
+      "node2_pub": "03a1f3afd646d77bdaf545cceaf079bab6057eae52c6319b63b5803d0989d6a72f",
+      "node1_alias": "039174f846...",
+      "node2_alias": "Binance",
+      "capacity": 200000000,
+      "block_tx_output_short_id": "980078x586x1"
     }
   ],
-  "generated_at": "2026-12-17T13:00:18+00:00"
+  "generated_at": "2026-12-18T13:00:18+00:00"
 }
