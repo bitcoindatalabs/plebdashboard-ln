@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-19",
+    "day": "Saturday",
+    "criterion": "Hidden Gem",
+    "alias": "Satoshi 17",
+    "pub_key": "03d6749842cabfbfbe386b73d2e34294aef89fb816e40e59e42109d830ff5ee89d",
+    "pleb_rank": 124,
+    "total_capacity_sats": 402764045,
+    "total_channels": 53,
+    "total_capacity_rank": 187,
+    "total_channels_rank": 154,
+    "node_type": "",
+    "entity": "",
+    "role": "",
+    "rationale": "Drawn from PlebRank #50–#200: PlebRank #124, with 4.03 BTC across 53 channels.",
+    "rationale_version": 2
+  },
+  {
     "date": "2026-12-18",
     "day": "Friday",
     "criterion": "Capacity Whale",
@@ -490,23 +507,6 @@
     "entity": "",
     "role": "",
     "rationale": "Betweenness centrality rank #8: lies on many shortest payment paths between other nodes.",
-    "rationale_version": 2
-  },
-  {
-    "date": "2026-11-18",
-    "day": "Wednesday",
-    "criterion": "Channel Momentum",
-    "alias": "Violet Relay",
-    "pub_key": "03d212a2fa3dba49ae3651c332521ec9676b8fd400324b2d76ff655194b8f29abe",
-    "pleb_rank": 367,
-    "total_capacity_sats": 7749425,
-    "total_channels": 35,
-    "total_capacity_rank": 1689,
-    "total_channels_rank": 262,
-    "node_type": "",
-    "entity": "",
-    "role": "",
-    "rationale": "Endpoint of 26 still-open channels funded in the last 7 days, #9 across the network.",
     "rationale_version": 2
   }
 ]
