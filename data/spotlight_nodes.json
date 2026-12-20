@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-20",
+    "day": "Sunday",
+    "criterion": "Capacity-Weighted Degree",
+    "alias": "MOLA",
+    "pub_key": "025f1458d1ca75cb46b289b033a9c520f88d66aa54c2034c95070be76d2def3021",
+    "pleb_rank": 30,
+    "total_capacity_sats": 2573648098,
+    "total_channels": 171,
+    "total_capacity_rank": 42,
+    "total_channels_rank": 33,
+    "node_type": "",
+    "entity": "",
+    "role": "",
+    "rationale": "#29 by capacity-weighted degree (channel count weighted by size), with 26 BTC across 171 channels.",
+    "rationale_version": 2
+  },
+  {
     "date": "2026-12-19",
     "day": "Saturday",
     "criterion": "Hidden Gem",
@@ -490,23 +507,6 @@
     "entity": "Authenticity",
     "role": "",
     "rationale": "#18 by capacity, with 68 BTC across 135 channels.",
-    "rationale_version": 2
-  },
-  {
-    "date": "2026-11-19",
-    "day": "Thursday",
-    "criterion": "Centrality Bridge",
-    "alias": "ln.bitstamp.net [Bitstamp]",
-    "pub_key": "02a04446caa81636d60d63b066f2814cbd3a6b5c258e3172cbdded7a16e2cfff4c",
-    "pleb_rank": 75,
-    "total_capacity_sats": 345431837,
-    "total_channels": 204,
-    "total_capacity_rank": 215,
-    "total_channels_rank": 26,
-    "node_type": "",
-    "entity": "",
-    "role": "",
-    "rationale": "Betweenness centrality rank #8: lies on many shortest payment paths between other nodes.",
     "rationale_version": 2
   }
 ]
