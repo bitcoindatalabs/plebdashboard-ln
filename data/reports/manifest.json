@@ -2,6 +2,13 @@
  "schema": 1,
  "weekly": [
   {
+   "id": "2026-12-20",
+   "label": "Dec 14 – Dec 20, 2026",
+   "headline": "Net +34.87 BTC this week: first net inflow since the week ending Nov 15",
+   "path": "data/reports/weekly/2026-12-20.json",
+   "pdf": "https://raw.githubusercontent.com/bitcoindatalabs/bdl-report-assets/main/lightning/ln_weekly_20261220.pdf"
+  },
+  {
    "id": "2026-12-13",
    "label": "Dec 07 – Dec 13, 2026",
    "headline": "Net -69.99 BTC this week: 4 straight weeks of net outflow",

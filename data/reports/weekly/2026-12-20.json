@@ -1,0 +1,446 @@
+{
+ "schema": 1,
+ "type": "weekly",
+ "id": "2026-12-20",
+ "label": "Dec 14 – Dec 20, 2026",
+ "headline": "Net +34.87 BTC this week: first net inflow since the week ending Nov 15",
+ "period": {
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "timezone": "UTC"
+ },
+ "baseline": {
+  "as_of": "2026-12-20",
+  "channels": 35839,
+  "capacity_btc": 3021.86,
+  "nodes": 13669
+ },
+ "totals": {
+  "opened": 1190,
+  "opened_btc": 355.36,
+  "closed": 1240,
+  "closed_btc": 320.49,
+  "net_btc": 34.87,
+  "net_channels": -50,
+  "median_new_channel_sats": 13000000,
+  "median_lifespan_days": 22
+ },
+ "close_types": {
+  "available": true,
+  "mutual": 1101,
+  "force": 139,
+  "splice": 8,
+  "breach": 0,
+  "mutual_pct": 89,
+  "force_pct": 11
+ },
+ "kpis": {
+  "net_btc": {
+   "value": 34.87,
+   "median": -53.86,
+   "delta": 88.73
+  },
+  "opens": {
+   "value": 1190,
+   "median": 1184.0,
+   "delta": 6.0
+  },
+  "closes": {
+   "value": 1240,
+   "median": 1433.5,
+   "delta": -193.5
+  },
+  "force_pct": {
+   "value": 11.2,
+   "median": 14.05,
+   "delta": -2.85
+  }
+ },
+ "baseline_weeks": 8,
+ "series": [
+  {
+   "week_end": "2026-09-27",
+   "label": "Sep 27",
+   "opens": 1064,
+   "opened_btc": 435.73,
+   "closes": 2172,
+   "closed_btc": 458.74,
+   "net_btc": -23.01,
+   "net_channels": -1108,
+   "force_pct": 19.5
+  },
+  {
+   "week_end": "2026-10-04",
+   "label": "Oct 04",
+   "opens": 1340,
+   "opened_btc": 504.98,
+   "closes": 1357,
+   "closed_btc": 491.49,
+   "net_btc": 13.49,
+   "net_channels": -17,
+   "force_pct": 17.8
+  },
+  {
+   "week_end": "2026-10-11",
+   "label": "Oct 11",
+   "opens": 1386,
+   "opened_btc": 583.43,
+   "closes": 1603,
+   "closed_btc": 701.63,
+   "net_btc": -118.2,
+   "net_channels": -217,
+   "force_pct": 17.2
+  },
+  {
+   "week_end": "2026-10-18",
+   "label": "Oct 18",
+   "opens": 1093,
+   "opened_btc": 454.22,
+   "closes": 1390,
+   "closed_btc": 533.97,
+   "net_btc": -79.75,
+   "net_channels": -297,
+   "force_pct": 15.1
+  },
+  {
+   "week_end": "2026-10-25",
+   "label": "Oct 25",
+   "opens": 1159,
+   "opened_btc": 550.96,
+   "closes": 1456,
+   "closed_btc": 645.28,
+   "net_btc": -94.32,
+   "net_channels": -297,
+   "force_pct": 16.4
+  },
+  {
+   "week_end": "2026-11-01",
+   "label": "Nov 01",
+   "opens": 1290,
+   "opened_btc": 547.56,
+   "closes": 2015,
+   "closed_btc": 768.63,
+   "net_btc": -221.07,
+   "net_channels": -725,
+   "force_pct": 17.6
+  },
+  {
+   "week_end": "2026-11-08",
+   "label": "Nov 08",
+   "opens": 1229,
+   "opened_btc": 390.86,
+   "closes": 3244,
+   "closed_btc": 401.44,
+   "net_btc": -10.58,
+   "net_channels": -2015,
+   "force_pct": 58.5
+  },
+  {
+   "week_end": "2026-11-15",
+   "label": "Nov 15",
+   "opens": 1203,
+   "opened_btc": 505.31,
+   "closes": 1300,
+   "closed_btc": 498.72,
+   "net_btc": 6.59,
+   "net_channels": -97,
+   "force_pct": 13.0
+  },
+  {
+   "week_end": "2026-11-22",
+   "label": "Nov 22",
+   "opens": 996,
+   "opened_btc": 419.76,
+   "closes": 1314,
+   "closed_btc": 564.79,
+   "net_btc": -145.03,
+   "net_channels": -318,
+   "force_pct": 10.8
+  },
+  {
+   "week_end": "2026-11-29",
+   "label": "Nov 29",
+   "opens": 1037,
+   "opened_btc": 397.69,
+   "closes": 984,
+   "closed_btc": 435.43,
+   "net_btc": -37.74,
+   "net_channels": 53,
+   "force_pct": 11.5
+  },
+  {
+   "week_end": "2026-12-06",
+   "label": "Dec 06",
+   "opens": 1240,
+   "opened_btc": 532.04,
+   "closes": 1411,
+   "closed_btc": 538.33,
+   "net_btc": -6.29,
+   "net_channels": -171,
+   "force_pct": 8.3
+  },
+  {
+   "week_end": "2026-12-13",
+   "label": "Dec 13",
+   "opens": 1165,
+   "opened_btc": 424.59,
+   "closes": 1506,
+   "closed_btc": 494.58,
+   "net_btc": -69.99,
+   "net_channels": -341,
+   "force_pct": 15.1
+  },
+  {
+   "week_end": "2026-12-20",
+   "label": "Dec 20",
+   "opens": 1190,
+   "opened_btc": 355.36,
+   "closes": 1240,
+   "closed_btc": 320.49,
+   "net_btc": 34.87,
+   "net_channels": -50,
+   "force_pct": 11.2
+  }
+ ],
+ "daily": {
+  "dates": [
+   "2026-12-14",
+   "2026-12-15",
+   "2026-12-16",
+   "2026-12-17",
+   "2026-12-18",
+   "2026-12-19",
+   "2026-12-20"
+  ],
+  "labels": [
+   "Mon 14",
+   "Tue 15",
+   "Wed 16",
+   "Thu 17",
+   "Fri 18",
+   "Sat 19",
+   "Sun 20"
+  ],
+  "opened": [
+   208,
+   168,
+   148,
+   163,
+   167,
+   162,
+   174
+  ],
+  "closed": [
+   215,
+   180,
+   135,
+   155,
+   146,
+   239,
+   170
+  ]
+ },
+ "movers": {
+  "adders": [
+   {
+    "pub": "027100442c3b79f606f80f322d98d499eefcb060599efc5d4ecb00209c2cb54190",
+    "name": "block-iad-1",
+    "named": true,
+    "net_btc": 11.56,
+    "net_n": 19,
+    "opened_n": 209,
+    "opened_btc": 105.71,
+    "closed_n": 190,
+    "closed_btc": 94.15,
+    "force_closed_n": 2
+   },
+   {
+    "pub": "02f6155b106a9f92a13738833ec7e25da58fab1fdef3ac085571c3984bb277d547",
+    "name": "VIVA",
+    "named": true,
+    "net_btc": 11.22,
+    "net_n": 23,
+    "opened_n": 25,
+    "opened_btc": 12.22,
+    "closed_n": 2,
+    "closed_btc": 1.0,
+    "force_closed_n": 0
+   },
+   {
+    "pub": "03ddf6eddb90fcdf7205f709e1ba2c21f4886a46e7a1efe5afd5c6fe310b3a965c",
+    "name": "big_boss_node",
+    "named": true,
+    "net_btc": 11.02,
+    "net_n": 1,
+    "opened_n": 4,
+    "opened_btc": 16.35,
+    "closed_n": 3,
+    "closed_btc": 5.33,
+    "force_closed_n": 0
+   },
+   {
+    "pub": "025f1458d1ca75cb46b289b033a9c520f88d66aa54c2034c95070be76d2def3021",
+    "name": "MOLA",
+    "named": true,
+    "net_btc": 10.62,
+    "net_n": 23,
+    "opened_n": 25,
+    "opened_btc": 11.22,
+    "closed_n": 2,
+    "closed_btc": 0.6,
+    "force_closed_n": 1
+   },
+   {
+    "pub": "034ea80f8b148c750463546bd999bf7321a0e6dfc60aaf84bd0400a2e8d376c0d5",
+    "name": "LNBϟG [Hub-1]",
+    "named": true,
+    "net_btc": 10.1,
+    "net_n": 5,
+    "opened_n": 33,
+    "opened_btc": 17.32,
+    "closed_n": 28,
+    "closed_btc": 7.21,
+    "force_closed_n": 1
+   }
+  ],
+  "reducers": [
+   {
+    "pub": "02437c00ef5de2686a6bd60f8acb5c83d17010916010a15f479d5ef84c04f04485",
+    "name": "Kraken 🐙⚡",
+    "named": true,
+    "net_btc": -15.01,
+    "net_n": -19,
+    "opened_n": 17,
+    "opened_btc": 4.42,
+    "closed_n": 36,
+    "closed_btc": 19.42,
+    "force_closed_n": 0
+   },
+   {
+    "pub": "0256ccca46170ff4b1ef54dd51a36ae309e5d139122dea89dfb64d07b8ad2f4b94",
+    "name": "Unnamed node",
+    "named": false,
+    "net_btc": -13.0,
+    "net_n": -13,
+    "opened_n": 4,
+    "opened_btc": 4.0,
+    "closed_n": 17,
+    "closed_btc": 17.0,
+    "force_closed_n": 0
+   },
+   {
+    "pub": "038ba8f67ba8ff5c48764cdd3251c33598d55b203546d08a8f0ec9dcd9f27e3637",
+    "name": "flashsats.xyz",
+    "named": true,
+    "net_btc": -8.32,
+    "net_n": -1,
+    "opened_n": 8,
+    "opened_btc": 2.66,
+    "closed_n": 9,
+    "closed_btc": 10.98,
+    "force_closed_n": 2
+   },
+   {
+    "pub": "0294ac3e099def03c12a37e30fe5364b1223fd60069869142ef96580c8439c2e0a",
+    "name": "okx",
+    "named": true,
+    "net_btc": -7.63,
+    "net_n": -6,
+    "opened_n": 3,
+    "opened_btc": 0.2,
+    "closed_n": 9,
+    "closed_btc": 7.83,
+    "force_closed_n": 1
+   },
+   {
+    "pub": "02dfb4c1dd59216fa6a28d0f012e188516f63517db68c4e4b82c3af41343a05bc4",
+    "name": "routing.blinkbtc.com",
+    "named": true,
+    "net_btc": -7.21,
+    "net_n": -34,
+    "opened_n": 18,
+    "opened_btc": 7.01,
+    "closed_n": 52,
+    "closed_btc": 14.23,
+    "force_closed_n": 0
+   }
+  ]
+ },
+ "largest_channel": {
+  "short_channel_id": "980805x1444x1",
+  "capacity_sats": 680170580,
+  "node1": {
+   "pub": "034ea80f8b148c750463546bd999bf7321a0e6dfc60aaf84bd0400a2e8d376c0d5",
+   "name": "LNBϟG [Hub-1]"
+  },
+  "node2": {
+   "pub": "03ddf6eddb90fcdf7205f709e1ba2c21f4886a46e7a1efe5afd5c6fe310b3a965c",
+   "name": "big_boss_node"
+  }
+ },
+ "mass_close_events": [],
+ "node_of_week": {
+  "pub": "02f6155b106a9f92a13738833ec7e25da58fab1fdef3ac085571c3984bb277d547",
+  "name": "VIVA",
+  "net_btc": 11.22,
+  "net_n": 23,
+  "opened_n": 25,
+  "opened_btc": 12.22,
+  "closed_n": 2,
+  "closed_btc": 1.0,
+  "closed_mutual_n": 2,
+  "closed_force_n": 0,
+  "open_channels": 193,
+  "open_capacity_btc": 27.35,
+  "tiers": {
+   "freeway": {
+    "count": 0,
+    "btc": 0.0
+   },
+   "highway": {
+    "count": 141,
+    "btc": 25.18
+   },
+   "my_way": {
+    "count": 52,
+    "btc": 2.17
+   }
+  },
+  "capacity_rank": 39,
+  "capacity_rank_week_ago": 62,
+  "client": "LND",
+  "top_new_peers": [
+   {
+    "pub": "02e46fce29587e4a8d39da2cf21f032536c1ced45e82e4ba04f127ee7337783b38",
+    "name": "The Rising Ra ☀️",
+    "btc": 1.38,
+    "channels": 2
+   },
+   {
+    "pub": "033967480e73bddc7ea62f8cbd338b0019a5393849962fc45035b76b0d9f0b6082",
+    "name": "HyperForge",
+    "btc": 0.88,
+    "channels": 1
+   },
+   {
+    "pub": "0202e7727ee46d943a44c7bf0dce14220a839630dee67d03446bf935178b55a0df",
+    "name": "The Captain [Coincept.com]",
+    "btc": 0.5,
+    "channels": 1
+   }
+  ],
+  "passed_over": [
+   {
+    "pub": "027100442c3b79f606f80f322d98d499eefcb060599efc5d4ecb00209c2cb54190",
+    "name": "block-iad-1",
+    "net_btc": 11.56,
+    "reason": "featured in the last 12 weeks"
+   }
+  ],
+  "rule": "Largest net capacity added among named nodes; no repeat within 12 weeks"
+ },
+ "assets": {
+  "pdf": "https://raw.githubusercontent.com/bitcoindatalabs/bdl-report-assets/main/lightning/ln_weekly_20261220.pdf"
+ },
+ "generated_at": "2026-12-21T13:00:16+00:00"
+}
