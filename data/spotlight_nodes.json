@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-21",
+    "day": "Monday",
+    "criterion": "Highest PlebRank",
+    "alias": "Sally Acorn",
+    "pub_key": "03e95b4144147cbb8f5009bf32d48314738135d02c28260c9d6f8a74454fb6dc5f",
+    "pleb_rank": 30,
+    "total_capacity_sats": 771945767,
+    "total_channels": 173,
+    "total_capacity_rank": 112,
+    "total_channels_rank": 33,
+    "node_type": "",
+    "entity": "",
+    "role": "",
+    "rationale": "PlebRank #30, with 7.72 BTC across 173 channels.",
+    "rationale_version": 2
+  },
+  {
     "date": "2026-12-20",
     "day": "Sunday",
     "criterion": "Capacity-Weighted Degree",
@@ -490,23 +507,6 @@
     "entity": "",
     "role": "",
     "rationale": "Drawn from PlebRank #50–#200: PlebRank #176, with 2.12 BTC across 42 channels.",
-    "rationale_version": 2
-  },
-  {
-    "date": "2026-11-20",
-    "day": "Friday",
-    "criterion": "Capacity Whale",
-    "alias": "Authenticity",
-    "pub_key": "026f46207fd290a33cbd86e29b3ad0a47cdd44ab9aa5267cde66483e10aa9d3180",
-    "pleb_rank": 106,
-    "total_capacity_sats": 6758580046,
-    "total_channels": 135,
-    "total_capacity_rank": 18,
-    "total_channels_rank": 47,
-    "node_type": "Routing",
-    "entity": "Authenticity",
-    "role": "",
-    "rationale": "#18 by capacity, with 68 BTC across 135 channels.",
     "rationale_version": 2
   }
 ]
