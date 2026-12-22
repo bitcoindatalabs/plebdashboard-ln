@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-22",
+    "day": "Tuesday",
+    "criterion": "Biggest New Node",
+    "alias": "02530bde61ac…",
+    "pub_key": "02530bde61aca52d9b716cd60981d050c854b4198603b3a3c9e9b35b740551fb3f",
+    "pleb_rank": 1941,
+    "total_capacity_sats": 55450000,
+    "total_channels": 3,
+    "total_capacity_rank": 636,
+    "total_channels_rank": 1751,
+    "node_type": "",
+    "entity": "",
+    "role": "",
+    "rationale": "#1 by capacity among 30 nodes first seen in the last 7 days (Dec 20): 55.5M sats across 3 channels.",
+    "rationale_version": 2
+  },
+  {
     "date": "2026-12-21",
     "day": "Monday",
     "criterion": "Highest PlebRank",
@@ -490,23 +507,6 @@
     "entity": "",
     "role": "",
     "rationale": "#22 by capacity-weighted degree (channel count weighted by size), with 11 BTC across 217 channels.",
-    "rationale_version": 2
-  },
-  {
-    "date": "2026-11-21",
-    "day": "Saturday",
-    "criterion": "Hidden Gem",
-    "alias": "funklnd",
-    "pub_key": "02a4acf2042a6527daf094a331005c805146389c7b2272299335c9fbae2da036aa",
-    "pleb_rank": 176,
-    "total_capacity_sats": 211745424,
-    "total_channels": 42,
-    "total_capacity_rank": 298,
-    "total_channels_rank": 222,
-    "node_type": "",
-    "entity": "",
-    "role": "",
-    "rationale": "Drawn from PlebRank #50–#200: PlebRank #176, with 2.12 BTC across 42 channels.",
     "rationale_version": 2
   }
 ]
