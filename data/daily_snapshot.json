@@ -1,51 +1,33 @@
 {
   "schema": 1,
   "type": "daily_snapshot",
-  "target_date": "2026-12-19",
-  "as_of": "2026-12-19",
+  "target_date": "2026-12-21",
+  "as_of": "2026-12-21",
   "date_range": {
-    "start": "2026-12-13",
-    "end": "2026-12-19",
-    "start_formatted": "Dec 13",
-    "end_formatted": "Dec 19, 2026"
+    "start": "2026-12-15",
+    "end": "2026-12-21",
+    "start_formatted": "Dec 15",
+    "end_formatted": "Dec 21, 2026"
   },
   "metrics": {
-    "active_nodes": 13675,
-    "delta_nodes_7d": 32,
-    "delta_nodes_24h": 2,
-    "active_channels": 35835,
-    "delta_channels_7d": -47,
-    "delta_channels_24h": -77,
-    "total_capacity_sats": 302562000000,
-    "total_capacity_btc": 3025.62,
-    "delta_capacity_btc_7d": 52.12,
-    "delta_capacity_btc_24h": 0.83,
+    "active_nodes": 13670,
+    "delta_nodes_7d": 34,
+    "delta_nodes_24h": 8,
+    "active_channels": 35831,
+    "delta_channels_7d": -51,
+    "delta_channels_24h": -9,
+    "total_capacity_sats": 301306000000,
+    "total_capacity_btc": 3013.06,
+    "delta_capacity_btc_7d": 10.94,
+    "delta_capacity_btc_24h": -8.8,
     "median_channel_capacity_sats": 1000000,
-    "new_nodes_7d": 32,
-    "new_channels_7d": 1153,
-    "closed_channels_7d": 1200,
-    "new_channels_24h": 162,
-    "closed_channels_24h": 239
+    "new_nodes_7d": 34,
+    "new_channels_7d": 1126,
+    "closed_channels_7d": 1177,
+    "new_channels_24h": 144,
+    "closed_channels_24h": 153
   },
   "daily_breakdown": [
-    {
-      "date": "2026-12-13",
-      "date_formatted": "Dec 13",
-      "new_channels": 137,
-      "closed_channels": 130,
-      "capacity_added_btc": 34.65,
-      "capacity_closed_btc": 21.16,
-      "net_capacity_btc": 13.49
-    },
-    {
-      "date": "2026-12-14",
-      "date_formatted": "Dec 14",
-      "new_channels": 208,
-      "closed_channels": 215,
-      "capacity_added_btc": 60.8,
-      "capacity_closed_btc": 45.67,
-      "net_capacity_btc": 15.13
-    },
     {
       "date": "2026-12-15",
       "date_formatted": "Dec 15",
@@ -86,10 +68,28 @@
       "date": "2026-12-19",
       "date_formatted": "Dec 19",
       "new_channels": 162,
-      "closed_channels": 239,
-      "capacity_added_btc": 56.8,
+      "closed_channels": 238,
+      "capacity_added_btc": 56.81,
       "capacity_closed_btc": 55.97,
-      "net_capacity_btc": 0.83
+      "net_capacity_btc": 0.84
+    },
+    {
+      "date": "2026-12-20",
+      "date_formatted": "Dec 20",
+      "new_channels": 174,
+      "closed_channels": 170,
+      "capacity_added_btc": 44.26,
+      "capacity_closed_btc": 48.02,
+      "net_capacity_btc": -3.76
+    },
+    {
+      "date": "2026-12-21",
+      "date_formatted": "Dec 21",
+      "new_channels": 144,
+      "closed_channels": 153,
+      "capacity_added_btc": 50.89,
+      "capacity_closed_btc": 59.69,
+      "net_capacity_btc": -8.8
     }
   ],
   "top_5_channels": [
@@ -127,12 +127,12 @@
     },
     {
       "node1_pub": "02a98e8c590a1b5602049d6b21d8f4c8861970aa310762f42eae1b2be88372e924",
-      "node2_pub": "034b3ecd8d87edf1e13aa23cb34c4f719d2faeeeae10010d44d91f5e432c8e4b5e",
+      "node2_pub": "03864ef025fde8fb587d989186ce6a4a186895ee44a926bfc370e2c366597a3f8f",
       "node1_alias": "02a98e8c59...",
-      "node2_alias": "PaidlyInteractive2⚡",
-      "capacity": 273954644,
-      "block_tx_output_short_id": "980542x2655x0"
+      "node2_alias": "ACINQ",
+      "capacity": 353241678,
+      "block_tx_output_short_id": "981003x1407x0"
     }
   ],
-  "generated_at": "2026-12-20T13:00:19+00:00"
+  "generated_at": "2026-12-22T13:00:18+00:00"
 }
