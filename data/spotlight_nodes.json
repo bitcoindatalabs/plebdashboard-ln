@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-23",
+    "day": "Wednesday",
+    "criterion": "Channel Momentum",
+    "alias": "024570df1d3c…",
+    "pub_key": "024570df1d3cbf8a08537515b980d09937f5c9088fcd9af3e7522aa639f20d9167",
+    "pleb_rank": 919,
+    "total_capacity_sats": 950000000,
+    "total_channels": 19,
+    "total_capacity_rank": 95,
+    "total_channels_rank": 432,
+    "node_type": "",
+    "entity": "",
+    "role": "",
+    "rationale": "Endpoint of 19 still-open channels funded in the last 7 days, #12 across the network.",
+    "rationale_version": 2
+  },
+  {
     "date": "2026-12-22",
     "day": "Tuesday",
     "criterion": "Biggest New Node",
@@ -490,23 +507,6 @@
     "entity": "",
     "role": "",
     "rationale": "PlebRank #24, with 21 BTC across 183 channels.",
-    "rationale_version": 2
-  },
-  {
-    "date": "2026-11-22",
-    "day": "Sunday",
-    "criterion": "Capacity-Weighted Degree",
-    "alias": "Socrates",
-    "pub_key": "0243bf62e9cbe219c1fc61c757e1b694774a377d9c6b97fc3df2352f975402f0dc",
-    "pleb_rank": 22,
-    "total_capacity_sats": 1111449712,
-    "total_channels": 217,
-    "total_capacity_rank": 86,
-    "total_channels_rank": 24,
-    "node_type": "",
-    "entity": "",
-    "role": "",
-    "rationale": "#22 by capacity-weighted degree (channel count weighted by size), with 11 BTC across 217 channels.",
     "rationale_version": 2
   }
 ]
