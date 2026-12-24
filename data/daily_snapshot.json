@@ -1,42 +1,33 @@
 {
   "schema": 1,
   "type": "daily_snapshot",
-  "target_date": "2026-12-21",
-  "as_of": "2026-12-21",
+  "target_date": "2026-12-22",
+  "as_of": "2026-12-22",
   "date_range": {
-    "start": "2026-12-15",
-    "end": "2026-12-21",
-    "start_formatted": "Dec 15",
-    "end_formatted": "Dec 21, 2026"
+    "start": "2026-12-16",
+    "end": "2026-12-22",
+    "start_formatted": "Dec 16",
+    "end_formatted": "Dec 22, 2026"
   },
   "metrics": {
-    "active_nodes": 13670,
-    "delta_nodes_7d": 34,
-    "delta_nodes_24h": 8,
-    "active_channels": 35831,
-    "delta_channels_7d": -51,
-    "delta_channels_24h": -9,
-    "total_capacity_sats": 301306000000,
-    "total_capacity_btc": 3013.06,
-    "delta_capacity_btc_7d": 10.94,
-    "delta_capacity_btc_24h": -8.8,
+    "active_nodes": 13666,
+    "delta_nodes_7d": 33,
+    "delta_nodes_24h": 4,
+    "active_channels": 35849,
+    "delta_channels_7d": -21,
+    "delta_channels_24h": 18,
+    "total_capacity_sats": 300690000000,
+    "total_capacity_btc": 3006.9,
+    "delta_capacity_btc_7d": 10.18,
+    "delta_capacity_btc_24h": -6.16,
     "median_channel_capacity_sats": 1000000,
-    "new_nodes_7d": 34,
-    "new_channels_7d": 1126,
-    "closed_channels_7d": 1177,
-    "new_channels_24h": 144,
-    "closed_channels_24h": 153
+    "new_nodes_7d": 33,
+    "new_channels_7d": 1149,
+    "closed_channels_7d": 1170,
+    "new_channels_24h": 191,
+    "closed_channels_24h": 173
   },
   "daily_breakdown": [
-    {
-      "date": "2026-12-15",
-      "date_formatted": "Dec 15",
-      "new_channels": 168,
-      "closed_channels": 180,
-      "capacity_added_btc": 45.29,
-      "capacity_closed_btc": 50.69,
-      "net_capacity_btc": -5.4
-    },
     {
       "date": "2026-12-16",
       "date_formatted": "Dec 16",
@@ -90,6 +81,15 @@
       "capacity_added_btc": 50.89,
       "capacity_closed_btc": 59.69,
       "net_capacity_btc": -8.8
+    },
+    {
+      "date": "2026-12-22",
+      "date_formatted": "Dec 22",
+      "new_channels": 191,
+      "closed_channels": 173,
+      "capacity_added_btc": 46.06,
+      "capacity_closed_btc": 52.22,
+      "net_capacity_btc": -6.16
     }
   ],
   "top_5_channels": [
@@ -134,5 +134,5 @@
       "block_tx_output_short_id": "981003x1407x0"
     }
   ],
-  "generated_at": "2026-12-22T13:00:18+00:00"
+  "generated_at": "2026-12-23T13:00:18+00:00"
 }
