@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-24",
+    "day": "Thursday",
+    "criterion": "Centrality Bridge",
+    "alias": "1ML.com node ALPHA",
+    "pub_key": "0217890e3aad8d35bc054f43acc00084b25229ecff0ab68debd82883ad65ee8266",
+    "pleb_rank": 41,
+    "total_capacity_sats": 673596426,
+    "total_channels": 1618,
+    "total_capacity_rank": 133,
+    "total_channels_rank": 2,
+    "node_type": "",
+    "entity": "",
+    "role": "",
+    "rationale": "Betweenness centrality rank #1: lies on many shortest payment paths between other nodes.",
+    "rationale_version": 2
+  },
+  {
     "date": "2026-12-23",
     "day": "Wednesday",
     "criterion": "Channel Momentum",
@@ -490,23 +507,6 @@
     "entity": "",
     "role": "",
     "rationale": "#1 by capacity among 42 nodes first seen in the last 7 days (Nov 20): 54.3M sats across 6 channels.",
-    "rationale_version": 2
-  },
-  {
-    "date": "2026-11-23",
-    "day": "Monday",
-    "criterion": "Highest PlebRank",
-    "alias": "Garlic🧄",
-    "pub_key": "033b63e4a9931dc151037acbce12f4f8968c86f5655cf102bbfa85a26bd4adc6d9",
-    "pleb_rank": 24,
-    "total_capacity_sats": 2145763375,
-    "total_channels": 183,
-    "total_capacity_rank": 48,
-    "total_channels_rank": 29,
-    "node_type": "",
-    "entity": "",
-    "role": "",
-    "rationale": "PlebRank #24, with 21 BTC across 183 channels.",
     "rationale_version": 2
   }
 ]
