@@ -1,42 +1,33 @@
 {
   "schema": 1,
   "type": "daily_snapshot",
-  "target_date": "2026-12-22",
-  "as_of": "2026-12-22",
+  "target_date": "2026-12-23",
+  "as_of": "2026-12-23",
   "date_range": {
-    "start": "2026-12-16",
-    "end": "2026-12-22",
-    "start_formatted": "Dec 16",
-    "end_formatted": "Dec 22, 2026"
+    "start": "2026-12-17",
+    "end": "2026-12-23",
+    "start_formatted": "Dec 17",
+    "end_formatted": "Dec 23, 2026"
   },
   "metrics": {
-    "active_nodes": 13666,
-    "delta_nodes_7d": 33,
-    "delta_nodes_24h": 4,
-    "active_channels": 35849,
-    "delta_channels_7d": -21,
-    "delta_channels_24h": 18,
-    "total_capacity_sats": 300690000000,
-    "total_capacity_btc": 3006.9,
-    "delta_capacity_btc_7d": 10.18,
-    "delta_capacity_btc_24h": -6.16,
+    "active_nodes": 13660,
+    "delta_nodes_7d": 34,
+    "delta_nodes_24h": 5,
+    "active_channels": 35828,
+    "delta_channels_7d": -55,
+    "delta_channels_24h": -21,
+    "total_capacity_sats": 300739000000,
+    "total_capacity_btc": 3007.39,
+    "delta_capacity_btc_7d": 8.14,
+    "delta_capacity_btc_24h": 0.49,
     "median_channel_capacity_sats": 1000000,
-    "new_nodes_7d": 33,
-    "new_channels_7d": 1149,
-    "closed_channels_7d": 1170,
-    "new_channels_24h": 191,
-    "closed_channels_24h": 173
+    "new_nodes_7d": 34,
+    "new_channels_7d": 1190,
+    "closed_channels_7d": 1245,
+    "new_channels_24h": 189,
+    "closed_channels_24h": 210
   },
   "daily_breakdown": [
-    {
-      "date": "2026-12-16",
-      "date_formatted": "Dec 16",
-      "new_channels": 148,
-      "closed_channels": 135,
-      "capacity_added_btc": 44.88,
-      "capacity_closed_btc": 42.35,
-      "net_capacity_btc": 2.53
-    },
     {
       "date": "2026-12-17",
       "date_formatted": "Dec 17",
@@ -90,6 +81,15 @@
       "capacity_added_btc": 46.06,
       "capacity_closed_btc": 52.22,
       "net_capacity_btc": -6.16
+    },
+    {
+      "date": "2026-12-23",
+      "date_formatted": "Dec 23",
+      "new_channels": 189,
+      "closed_channels": 210,
+      "capacity_added_btc": 64.35,
+      "capacity_closed_btc": 63.86,
+      "net_capacity_btc": 0.49
     }
   ],
   "top_5_channels": [
@@ -100,14 +100,6 @@
       "node2_alias": "big_boss_node",
       "capacity": 680170580,
       "block_tx_output_short_id": "980805x1444x1"
-    },
-    {
-      "node1_pub": "027cd974e47086291bb8a5b0160a889c738f2712a703b8ea939985fd16f3aae67e",
-      "node2_pub": "03c8e5f583585cac1de2b7503a6ccd3c12ba477cfd139cd4905be504c2f48e86bd",
-      "node1_alias": "lndus0.zaphq.io",
-      "node2_alias": "Strike",
-      "capacity": 445869563,
-      "block_tx_output_short_id": "980448x1817x0"
     },
     {
       "node1_pub": "03b428ba4b48b524f1fa929203ddc2f0971c2077c2b89bb5b22fd83ed82ac2f7e1",
@@ -126,13 +118,21 @@
       "block_tx_output_short_id": "980806x993x1"
     },
     {
-      "node1_pub": "02a98e8c590a1b5602049d6b21d8f4c8861970aa310762f42eae1b2be88372e924",
-      "node2_pub": "03864ef025fde8fb587d989186ce6a4a186895ee44a926bfc370e2c366597a3f8f",
-      "node1_alias": "02a98e8c59...",
-      "node2_alias": "ACINQ",
-      "capacity": 353241678,
-      "block_tx_output_short_id": "981003x1407x0"
+      "node1_pub": "027cd974e47086291bb8a5b0160a889c738f2712a703b8ea939985fd16f3aae67e",
+      "node2_pub": "03c8e5f583585cac1de2b7503a6ccd3c12ba477cfd139cd4905be504c2f48e86bd",
+      "node1_alias": "lndus0.zaphq.io",
+      "node2_alias": "Strike",
+      "capacity": 424457850,
+      "block_tx_output_short_id": "981109x1825x1"
+    },
+    {
+      "node1_pub": "021c97a90a411ff2b10dc2a8e32de2f29d2fa49d41bfbb52bd416e460db0747d0d",
+      "node2_pub": "03c8e5f583585cac1de2b7503a6ccd3c12ba477cfd139cd4905be504c2f48e86bd",
+      "node1_alias": "LOOP",
+      "node2_alias": "Strike",
+      "capacity": 400000000,
+      "block_tx_output_short_id": "981334x2805x1"
     }
   ],
-  "generated_at": "2026-12-23T13:00:18+00:00"
+  "generated_at": "2026-12-24T13:00:18+00:00"
 }
