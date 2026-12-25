@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-25",
+    "day": "Friday",
+    "criterion": "Capacity Whale",
+    "alias": "bfx-lnd0",
+    "pub_key": "033d8656219478701227199cbd6f670335c8d408a92ae88b962c49d4dc0e83e025",
+    "pleb_rank": 2,
+    "total_capacity_sats": 30251429756,
+    "total_channels": 538,
+    "total_capacity_rank": 1,
+    "total_channels_rank": 5,
+    "node_type": "Exchange,Payment",
+    "entity": "Bitfinex",
+    "role": "",
+    "rationale": "#1 by capacity, with 303 BTC across 538 channels.",
+    "rationale_version": 2
+  },
+  {
     "date": "2026-12-24",
     "day": "Thursday",
     "criterion": "Centrality Bridge",
@@ -490,23 +507,6 @@
     "entity": "Block / Spiral",
     "role": "",
     "rationale": "Endpoint of 42 still-open channels funded in the last 7 days, #2 across the network.",
-    "rationale_version": 2
-  },
-  {
-    "date": "2026-11-24",
-    "day": "Tuesday",
-    "criterion": "Biggest New Node",
-    "alias": "Ripio 3.0",
-    "pub_key": "034f8381e438fb30aab66441aa5442757672289168c8f4e03286febdd69b91aadf",
-    "pleb_rank": 1459,
-    "total_capacity_sats": 54327525,
-    "total_channels": 6,
-    "total_capacity_rank": 658,
-    "total_channels_rank": 1124,
-    "node_type": "",
-    "entity": "",
-    "role": "",
-    "rationale": "#1 by capacity among 42 nodes first seen in the last 7 days (Nov 20): 54.3M sats across 6 channels.",
     "rationale_version": 2
   }
 ]
