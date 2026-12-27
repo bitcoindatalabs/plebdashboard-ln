@@ -147,6 +147,19 @@ class NodeProfileManager {
         // Basic info
         safeSet('nodeAlias', node.alias || 'Unknown Node');
         safeSet('nodePubkey', node.pub_key || 'Unknown');
+
+        // Dynamic per-node SEO title & self-canonical (consolidates alias queries onto pub_key)
+        if (node.pub_key) {
+            const label = node.alias ?  : node.pub_key.slice(0, 16);
+            document.title = ;
+            let canon = document.querySelector('link[rel="canonical"]');
+            if (!canon) {
+                canon = document.createElement('link');
+                canon.rel = 'canonical';
+                document.head.appendChild(canon);
+            }
+            canon.href = ;
+        }
         
         // Node Type Badges
         const nodeTypeBadgeEl = document.getElementById('nodeTypeBadge');
@@ -778,6 +791,13 @@ class NodeProfileManager {
         document.getElementById('profileContent').style.display = 'none';
         document.getElementById('error').style.display = 'flex';
         document.getElementById('errorMessage').textContent = message;
+        let robots = document.querySelector('meta[name="robots"]');
+        if (!robots) {
+            robots = document.createElement('meta');
+            robots.name = 'robots';
+            document.head.appendChild(robots);
+        }
+        robots.content = 'noindex, follow';
     }
 }
 
