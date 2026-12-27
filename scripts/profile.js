@@ -150,15 +150,15 @@ class NodeProfileManager {
 
         // Dynamic per-node SEO title & self-canonical (consolidates alias queries onto pub_key)
         if (node.pub_key) {
-            const label = node.alias ?  : node.pub_key.slice(0, 16);
-            document.title = ;
+            const label = node.alias ? (node.alias + " (" + node.pub_key.slice(0, 10) + "…)") : node.pub_key.slice(0, 16);
+            document.title = label + " – Lightning Node Profile | Bitcoin Data Labs";
             let canon = document.querySelector('link[rel="canonical"]');
             if (!canon) {
                 canon = document.createElement('link');
                 canon.rel = 'canonical';
                 document.head.appendChild(canon);
             }
-            canon.href = ;
+            canon.href = "https://lightning.bitcoindatalabs.org/profile.html?node=" + encodeURIComponent(node.pub_key);
         }
         
         // Node Type Badges
