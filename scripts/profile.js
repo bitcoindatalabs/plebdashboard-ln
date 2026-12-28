@@ -1,4 +1,24 @@
-import { parquetRead } from 'https://cdn.jsdelivr.net/npm/hyparquet@1.17.1/+esm';
+const HYPARQUET_URL = 'https://cdn.jsdelivr.net/npm/hyparquet@1.17.1/+esm';
+const PROFILE_URL = 'https://lightning.bitcoindatalabs.org/profile.html';
+
+// Columns the lookup needs; the other 45 are only decoded for a full profile.
+const LOOKUP_COLUMNS = ['pub_key', 'alias', 'entity', 'pleb_rank', 'total_channels', 'total_capacity',
+    'in_latest_gossip', 'update_dt'];
+
+// Quick-jump chips: operator (entity column) -> its best-ranked node in the latest gossip. No pubkey is hard-coded,
+// and an operator whose node has gone quiet drops out until it is back.
+const FEATURED_OPERATORS = [
+    { label: 'ACINQ', entity: 'acinq' },
+    { label: 'Bitfinex', entity: 'bitfinex' },
+    { label: 'Kraken', entity: 'kraken' },
+    { label: 'LNBiG', entity: 'lnbig' },
+    { label: 'Strike', entity: 'strike' },
+    { label: 'Block', entity: 'block / spiral' },
+    { label: 'River', entity: 'river financial' },
+    { label: 'Wallet of Satoshi', entity: 'wallet of satoshi' }
+];
+const MAX_SUGGESTIONS = 8;
+const MAX_CLOSEST = 6;
 
 // The six rank measures on the node page (radar and list, same order). Ranks come from ln_bdl_tables_upsert.py.
 const RANK_MEASURES = [
@@ -16,6 +36,311 @@ const RANK_MEASURES = [
       desc: 'Connected to nodes that are themselves well connected' }
 ];
 
+// Trims input and reduces a pasted connect string (pubkey@host:port) to its pubkey.
+function cleanNodeQuery(raw) {
+    const q = String(raw || '').trim();
+    const connect = q.match(/^(0[23][0-9a-f]{64})@/i);
+    return connect ? connect[1] : q;
+}
+
+const isFullPubkey = q => /^0[23][0-9a-f]{64}$/i.test(q);
+const profileHref = pubkey => `profile.html?node=${encodeURIComponent(pubkey)}`;
+const rankOf = node => Number(node.pleb_rank) || Infinity;
+const byRank = (a, b) => (rankOf(a) < rankOf(b) ? -1 : rankOf(a) > rankOf(b) ? 1 : 0);
+
+// Pubkey first, then alias. Aliases are not unique: the best-ranked node wins.
+function findNode(rows, query) {
+    const q = query.toLowerCase();
+    return rows.find(n => n.pub_key === q)
+        || rows.filter(n => n.alias && n.alias.toLowerCase() === q).sort(byRank)[0]
+        || null;
+}
+
+// Search box, suggestions and chips of the lookup section. Works before the index has loaded.
+class NodeLookup {
+    constructor(formatCapacity) {
+        this.formatCapacity = formatCapacity;
+        this.index = null;          // null until setRows()
+        this.results = [];
+        this.active = -1;
+        this.submitWhenReady = false;
+        this.form = document.getElementById('lookupForm');
+        this.input = document.getElementById('lookupInput');
+        this.list = document.getElementById('lookupSuggestions');
+        this.status = document.getElementById('lookupStatus');
+        this.bindEvents();
+    }
+
+    static squash(text) {
+        return text.replace(/[\s\-_.]/g, '');
+    }
+
+    setRows(rows) {
+        this.index = rows.filter(n => n.pub_key).sort(byRank).map(node => {
+            const alias = (node.alias || '').toLowerCase();
+            const entity = (node.entity || '').toLowerCase();
+            return { node, alias, entity, aliasKey: NodeLookup.squash(alias), entityKey: NodeLookup.squash(entity) };
+        });
+        if (this.submitWhenReady) {
+            this.submit();
+        } else if (document.activeElement === this.input) {
+            this.update();
+        }
+    }
+
+    // Lower is better; -1 is no match. Ties keep PlebRank order because the index is sorted by it.
+    static score(entry, q, key) {
+        const { node, alias, entity, aliasKey, entityKey } = entry;
+        if (node.pub_key === q) return 0;
+        if (alias === q) return 1;
+        if (entity === q || (key && (aliasKey === key || entityKey === key))) return 2;
+        if (alias.startsWith(q)) return 3;
+        if (entity.startsWith(q) || (key && aliasKey.startsWith(key))) return 4;
+        if (q.length >= 4 && node.pub_key.startsWith(q)) return 4;
+        if (alias.includes(q) || entity.includes(q)) return 5;
+        if (key.length >= 3 && (aliasKey.includes(key) || entityKey.includes(key))) return 5;
+        return -1;
+    }
+
+    search(raw, limit = MAX_SUGGESTIONS) {
+        const q = cleanNodeQuery(raw).toLowerCase();
+        if (!q || !this.index) return [];
+        const key = NodeLookup.squash(q);
+        return this.index
+            .map(entry => ({ node: entry.node, score: NodeLookup.score(entry, q, key) }))
+            .filter(hit => hit.score >= 0)
+            .sort((a, b) => a.score - b.score)
+            .slice(0, limit)
+            .map(hit => hit.node);
+    }
+
+    bindEvents() {
+        this.input.addEventListener('input', () => {
+            this.submitWhenReady = false;
+            this.update();
+        });
+        this.input.addEventListener('focus', () => this.update());
+        this.input.addEventListener('keydown', e => this.onKeydown(e));
+
+        this.form.addEventListener('submit', e => {
+            e.preventDefault();
+            this.submit();
+        });
+        this.form.addEventListener('focusout', e => {
+            if (!this.form.contains(e.relatedTarget)) this.close();
+        });
+
+        // Keep focus in the input while a suggestion is being clicked, so focusout doesn't close the list first
+        this.list.addEventListener('mousedown', e => e.preventDefault());
+        this.list.addEventListener('mousemove', e => {
+            const row = e.target.closest('.suggestion-item');
+            if (row) this.setActive([...this.list.children].indexOf(row), false);
+        });
+
+        document.addEventListener('keydown', e => {
+            if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+            if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')) return;
+            e.preventDefault();
+            this.input.focus();
+            this.input.select();
+        });
+    }
+
+    onKeydown(e) {
+        if (e.isComposing) return;
+        if (e.key === 'Escape') {
+            this.submitWhenReady = false;
+            this.close();
+        } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (!this.results.length) {
+                this.update();
+                return;
+            }
+            const step = e.key === 'ArrowDown' ? 1 : -1;
+            this.setActive((this.active + step + this.results.length) % this.results.length);
+        }
+    }
+
+    // Enter / arrow button: open the highlighted node. The first match is always highlighted, so this is never a surprise.
+    submit() {
+        const query = cleanNodeQuery(this.input.value);
+        if (!query) {
+            this.input.focus();
+            return;
+        }
+        if (!this.index) {
+            this.submitWhenReady = true;
+            this.update();
+            return;
+        }
+        this.submitWhenReady = false;
+        if (!this.results.length) this.update();
+        const node = this.results[this.active];
+        if (node) window.location.href = profileHref(node.pub_key);
+    }
+
+    update() {
+        const query = cleanNodeQuery(this.input.value);
+        if (!query) {
+            this.close();
+            return;
+        }
+        if (!this.index) {
+            this.showNote(this.submitWhenReady ? 'Loading node index… opening the best match next' : 'Loading node index…', true);
+            return;
+        }
+        this.results = this.search(query);
+        if (!this.results.length) {
+            this.showNote(isFullPubkey(query)
+                ? 'This public key is not in the current snapshot'
+                : 'No matching node. Try a shorter alias or the start of a pubkey');
+            return;
+        }
+        this.list.replaceChildren(...this.results.map((node, i) => this.renderRow(node, i, query)));
+        this.open();
+        this.setActive(0);
+        const n = this.results.length;
+        this.status.textContent = `${n}${n === MAX_SUGGESTIONS ? ' or more' : ''} matching node${n === 1 ? '' : 's'}`;
+    }
+
+    // Aliases come from public gossip, i.e. anyone can set them: text nodes only, never innerHTML.
+    renderRow(node, i, query) {
+        const el = (tag, className, ...children) => {
+            const e = document.createElement(tag);
+            e.className = className;
+            e.append(...children);
+            return e;
+        };
+        const alias = node.alias || node.pub_key.slice(0, 20);
+        const shortKey = `${node.pub_key.slice(0, 8)}…${node.pub_key.slice(-6)}`;
+
+        const title = el('span', 'suggestion-main', el('span', 'suggestion-alias', ...this.highlight(alias, query)));
+        if (node.pleb_rank) title.append(el('span', 'suggestion-rank', `#${Number(node.pleb_rank).toLocaleString()}`));
+
+        const meta = el('span', 'np-suggestion-meta');
+        if (node.entity && node.entity.toLowerCase() !== alias.toLowerCase()) {
+            meta.append(el('span', 'np-suggestion-entity', ...this.highlight(node.entity, query)));
+        }
+        meta.append(el('span', 'suggestion-pubkey', shortKey));
+        if (node.in_latest_gossip === false) meta.append(el('span', 'np-suggestion-stale', 'Not in latest gossip'));
+
+        const channels = Number(node.total_channels) || 0;
+        const row = el('a', 'suggestion-item',
+            el('span', 'np-suggestion-id', title, meta),
+            el('span', 'np-suggestion-stats',
+                el('strong', '', this.formatCapacity(node.total_capacity)),
+                el('span', '', `${channels.toLocaleString()} channel${channels === 1 ? '' : 's'}`)));
+        row.href = profileHref(node.pub_key);
+        row.id = `lookupOption${i}`;
+        row.tabIndex = -1;
+        row.setAttribute('role', 'option');
+        return row;
+    }
+
+    highlight(text, query) {
+        const lower = text.toLowerCase();
+        const at = lower.length === text.length ? lower.indexOf(query.toLowerCase()) : -1;
+        if (at < 0) return [text];
+        const mark = document.createElement('mark');
+        mark.textContent = text.slice(at, at + query.length);
+        return [text.slice(0, at), mark, text.slice(at + query.length)];
+    }
+
+    setActive(i, scroll = true) {
+        this.active = i;
+        [...this.list.children].forEach((row, n) => {
+            row.classList.toggle('highlighted', n === i);
+            row.setAttribute('aria-selected', String(n === i));
+        });
+        const row = this.list.children[i];
+        if (!row) return;
+        this.input.setAttribute('aria-activedescendant', row.id);
+        if (scroll) row.scrollIntoView({ block: 'nearest' });
+    }
+
+    showNote(text, busy = false) {
+        this.results = [];
+        this.active = -1;
+        const note = document.createElement('div');
+        note.className = 'np-suggestion-note';
+        note.setAttribute('role', 'presentation');
+        if (busy) {
+            const icon = document.createElement('i');
+            icon.className = 'fas fa-spinner fa-spin';
+            note.append(icon, ' ');
+        }
+        note.append(text);
+        this.list.replaceChildren(note);
+        this.input.removeAttribute('aria-activedescendant');
+        this.status.textContent = text;
+        this.open();
+    }
+
+    open() {
+        this.list.style.display = 'block';
+        this.input.setAttribute('aria-expanded', 'true');
+    }
+
+    close() {
+        this.list.style.display = 'none';
+        this.list.replaceChildren();
+        this.results = [];
+        this.active = -1;
+        this.status.textContent = '';
+        this.input.setAttribute('aria-expanded', 'false');
+        this.input.removeAttribute('aria-activedescendant');
+    }
+
+    // Chips under the box: closest matches to a failed query if there are any, otherwise well-known operators.
+    // Returns whether closest matches were found.
+    renderChips(failedQuery) {
+        const closest = failedQuery ? this.search(failedQuery, MAX_CLOSEST) : [];
+        const chips = closest.length
+            ? closest.map(node => ({ node, label: node.alias || node.pub_key.slice(0, 12) }))
+            : this.featuredChips();
+
+        const label = document.createElement('span');
+        label.className = 'quick-tags-label';
+        const icon = document.createElement('i');
+        icon.className = 'fas fa-bolt';
+        icon.setAttribute('aria-hidden', 'true');
+        label.append(icon, closest.length ? ' Closest matches:' : ' Popular:');
+
+        document.getElementById('lookupChips').replaceChildren(label, ...chips.map(({ node, label: text }) => {
+            const a = document.createElement('a');
+            a.className = 'quick-tag-chip';
+            a.href = profileHref(node.pub_key);
+            a.textContent = text;
+            a.title = `${node.alias || node.pub_key} · PlebRank #${Number(node.pleb_rank).toLocaleString()}`;
+            return a;
+        }));
+        return closest.length > 0;
+    }
+
+    featuredChips() {
+        const chips = FEATURED_OPERATORS
+            .map(op => ({ label: op.label, node: this.index.find(e => e.entity === op.entity && e.node.in_latest_gossip !== false)?.node }))
+            .filter(chip => chip.node);
+        // Operators can be renamed or leave the data: top up with the best-ranked nodes
+        for (const { node } of this.index) {
+            if (chips.length >= 6) break;
+            if (node.alias && !chips.some(c => c.node === node)) chips.push({ label: node.alias, node });
+        }
+        return chips;
+    }
+
+    renderCount() {
+        const latest = this.index.reduce((max, e) => (e.node.update_dt > max ? e.node.update_dt : max), '');
+        let text = `${this.index.length.toLocaleString()} public nodes`;
+        if (/^\d{8}$/.test(latest)) {
+            const d = new Date(Date.UTC(+latest.slice(0, 4), +latest.slice(4, 6) - 1, +latest.slice(6)));
+            text += `, updated ${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}`;
+        }
+        document.getElementById('lookupCount').textContent = text;
+    }
+}
+
 class NodeProfileManager {
     constructor() {
         this.nodeData = null;
@@ -31,12 +356,12 @@ class NodeProfileManager {
 
     getNodeIdFromUrl() {
         const urlParams = new URLSearchParams(window.location.search);
-        return urlParams.get('node');
+        return cleanNodeQuery(urlParams.get('node'));
     }
 
     async init() {
         if (!this.nodeId) {
-            this.showError('No node specified in URL');
+            await this.initLookup();
             return;
         }
 
@@ -45,26 +370,53 @@ class NodeProfileManager {
         this.setupChannelSwitcher();
     }
 
+    // /profile.html without ?node=: an indexable lookup page, usable while the node index loads
+    async initLookup() {
+        document.title = 'Lightning Node Lookup – Search by Alias or Pubkey | Bitcoin Data Labs';
+        this.setCanonical(PROFILE_URL);
+        this.showLookup();
+        const lookup = this.createLookup();
+        // On touch devices autofocus would open the keyboard over the chips
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) lookup.input.focus();
+
+        try {
+            const rows = await this.loadNodeRows(LOOKUP_COLUMNS);
+            lookup.setRows(rows);
+            lookup.renderChips();
+            lookup.renderCount();
+        } catch (error) {
+            console.error('Error loading node index:', error);
+            this.showLoadFailure();
+        }
+    }
+
+    createLookup() {
+        return new NodeLookup(capacity => this.formatCapacity(capacity));
+    }
+
     async loadNodeData() {
         try {
-            // Load node types first
-            await this.loadNodeTypes();
-            
-            // Only use node_profile.parquet
-            const profileResponse = await fetch('data/node_profile.parquet');
-            if (!profileResponse.ok) throw new Error(`HTTP ${profileResponse.status}`);
-            const profileBuffer = await profileResponse.arrayBuffer();
-            await this.parseParquetData(profileBuffer);
+            const [rows] = await Promise.all([this.loadNodeRows(), this.loadNodeTypes()]);
+            this.rankTotal = rows.reduce((mx, n) => Math.max(mx, Number(n.pleb_rank) || 0), 0) || 10000;
+            this.nodeData = findNode(rows, this.nodeId);
 
-            if (this.nodeData) {
-                this.populateProfile();
-                this.showProfile();
-            } else {
-                this.showError('Node not found in database');
+            if (!this.nodeData) {
+                this.showNotFound(rows);
+                return;
             }
+
+            // Override node_type from ln_node_types.json if available
+            const typeEntry = this.nodeTypes.find(t => t.pub_key === this.nodeData.pub_key);
+            if (typeEntry) {
+                this.nodeData.node_type = typeEntry.node_type;
+                if (typeEntry.entity) this.nodeData.entity = typeEntry.entity;
+                if (typeEntry.role) this.nodeData.role = typeEntry.role;
+            }
+            this.populateProfile();
+            this.showProfile();
         } catch (error) {
             console.error('Error loading node data:', error);
-            this.showError('Failed to load node data: ' + error.message);
+            this.showLoadFailure();
         }
     }
 
@@ -79,60 +431,29 @@ class NodeProfileManager {
         }
     }
 
-    async parseParquetData(arrayBuffer) {
-        return new Promise((resolve) => {
-            parquetRead({
-                file: arrayBuffer,
-                rowFormat: 'object',
-                onComplete: (result) => {
-                    if (Array.isArray(result) && result.length > 0) {
-                        const parsedData = result;
-                        this.rankTotal = parsedData.reduce((mx, n) => Math.max(mx, Number(n.pleb_rank) || 0), 0) || 10000;
-                        // Debug: Try a few known pub_keys
-                        const testPubKeys = [
-                            '035e4ff418fc8b5554c5d9eea66396c227bd429a3251c8cbc711002ba215bfc226', // WalletOfSatoshi
-                            '034ea80f8b148c750463546bd999bf7321a0e6dfc60aaf84bd0400a2e8d376c0d5',
-                            '02f1a8c87607f415c8f22c00593002775941dea48869ce23096af27b0cfdcc0b69',
-                            '03864ef025fde8fb587d989186ce6a4a186895ee44a926bfc370e2c366597a3f8f'
-                        ];
-                        testPubKeys.forEach(pk => {
-                            const found = parsedData.find(n => n.pub_key === pk);
-                            if (found) {
-                                console.log(`Mapped row for pub_key ${pk}:`);
-                                Object.entries(found).forEach(([col, val]) => {
-                                    console.log(`  ${col}:`, val);
-                                });
-                            } else {
-                                console.log(`pub_key ${pk} not found in mapped data.`);
-                            }
-                        });
-                        this.nodeData = parsedData.find(node =>
-                            node.pub_key === this.nodeId ||
-                            (node.alias && node.alias.toLowerCase() === this.nodeId.toLowerCase())
-                        );
-                        if (this.nodeData) {
-                            // Override node_type from ln_node_types.json if available
-                            const typeEntry = this.nodeTypes.find(t => t.pub_key === this.nodeData.pub_key);
-                            if (typeEntry) {
-                                this.nodeData.node_type = typeEntry.node_type;
-                                if (typeEntry.entity) this.nodeData.entity = typeEntry.entity;
-                                if (typeEntry.role) this.nodeData.role = typeEntry.role;
-                            }
-                        }
-                        if (!this.nodeData) {
-                            console.warn('No match found for nodeId in pub_key or alias');
-                        }
-                    } else {
-                        console.warn('Result is not a non-empty array:', result);
-                    }
-                    resolve();
-                },
-                onError: (error) => {
-                    console.error('Error parsing parquet:', error);
-                    resolve();
-                }
-            });
-        });
+    // Rows of node_profile.parquet (all columns unless given). Throws if the reader, the file or the decode fails.
+    async loadNodeRows(columns) {
+        const [{ parquetRead }, file] = await Promise.all([
+            import(HYPARQUET_URL),
+            fetch('data/node_profile.parquet').then(response => {
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                return response.arrayBuffer();
+            })
+        ]);
+        let rows = [];
+        await parquetRead({ file, columns, rowFormat: 'object', onComplete: result => { rows = result; } });
+        if (!rows.length) throw new Error('node_profile.parquet has no rows');
+        return rows;
+    }
+
+    setCanonical(href) {
+        let canon = document.querySelector('link[rel="canonical"]');
+        if (!canon) {
+            canon = document.createElement('link');
+            canon.rel = 'canonical';
+            document.head.appendChild(canon);
+        }
+        canon.href = href;
     }
 
     populateProfile() {
@@ -152,13 +473,7 @@ class NodeProfileManager {
         if (node.pub_key) {
             const label = node.alias ? (node.alias + " (" + node.pub_key.slice(0, 10) + "…)") : node.pub_key.slice(0, 16);
             document.title = label + " – Lightning Node Profile | Bitcoin Data Labs";
-            let canon = document.querySelector('link[rel="canonical"]');
-            if (!canon) {
-                canon = document.createElement('link');
-                canon.rel = 'canonical';
-                document.head.appendChild(canon);
-            }
-            canon.href = "https://lightning.bitcoindatalabs.org/profile.html?node=" + encodeURIComponent(node.pub_key);
+            this.setCanonical(PROFILE_URL + "?node=" + encodeURIComponent(node.pub_key));
         }
         
         // Node Type Badges
@@ -778,7 +1093,7 @@ class NodeProfileManager {
 
     showProfile() {
         document.getElementById('loading').style.display = 'none';
-        document.getElementById('error').style.display = 'none';
+        document.getElementById('nodeLookup').hidden = true;
         document.getElementById('profileContent').style.display = 'block';
         if (!this.channelsTableLoaded) {
             this.channelsTableLoaded = true;
@@ -786,18 +1101,54 @@ class NodeProfileManager {
         }
     }
 
-    showError(message) {
+    showLookup() {
         document.getElementById('loading').style.display = 'none';
         document.getElementById('profileContent').style.display = 'none';
-        document.getElementById('error').style.display = 'flex';
-        document.getElementById('errorMessage').textContent = message;
-        let robots = document.querySelector('meta[name="robots"]');
-        if (!robots) {
-            robots = document.createElement('meta');
-            robots.name = 'robots';
-            document.head.appendChild(robots);
-        }
+        document.getElementById('nodeLookup').hidden = false;
+    }
+
+    setLookupCopy(title, message) {
+        document.getElementById('lookupTitle').textContent = title;
+        document.getElementById('lookupMessage').textContent = message;
+        document.getElementById('lookupActions').hidden = false;
+    }
+
+    // ?node= matches nothing: explain why, keep the page out of the index, offer the search
+    showNotFound(rows) {
+        document.title = 'Node Not Found – Lightning Node Lookup | Bitcoin Data Labs';
+        const robots = document.createElement('meta');
+        robots.name = 'robots';
         robots.content = 'noindex, follow';
+        document.head.appendChild(robots);
+
+        const lookup = this.createLookup();
+        lookup.setRows(rows);
+        lookup.renderCount();
+
+        const id = this.nodeId;
+        const hasClosest = lookup.renderChips(id);
+        const shown = id.length > 40 ? `${id.slice(0, 16)}…${id.slice(-8)}` : id;
+        let message = `No alias or public key matches “${shown}”. Aliases change, so try part of the name or the pubkey.`;
+        if (isFullPubkey(id)) {
+            message = `${shown} has no public channels in our data. It may be new, closed, or using only private channels.`;
+        } else if (/^0[23][0-9a-f]{30,}$/i.test(id)) {
+            message = `“${shown}” looks like a public key, but it has ${id.length} characters instead of 66. Check that it was copied in full.`;
+        } else if (hasClosest) {
+            message = `No node is named exactly “${shown}”. Pick one of the closest matches below, or search again.`;
+        }
+        this.setLookupCopy('Node not found in the current gossip snapshot', message);
+        this.showLookup();
+    }
+
+    // The data didn't load, which says nothing about the node: no noindex here, or a network blip
+    // while a crawler renders the page would drop a valid profile from the index.
+    showLoadFailure() {
+        this.setLookupCopy("Couldn't load node data", 'The node data did not download. Check your connection and try again.');
+        document.getElementById('lookupSearch').hidden = true;
+        const retry = document.getElementById('lookupRetry');
+        retry.hidden = false;
+        retry.addEventListener('click', () => window.location.reload());
+        this.showLookup();
     }
 }
 

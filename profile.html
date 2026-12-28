@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="styles/components.css?v=3.9">
     <link rel="stylesheet" href="styles/node-rank.css">
-    <link rel="stylesheet" href="styles/profile.css?v=4.4">
+    <link rel="stylesheet" href="styles/profile.css?v=4.5">
 </head>
 
 <body class="has-fixed-header">
@@ -32,17 +32,55 @@
             </div>
         </div>
 
-        <!-- Error state -->
-        <div id="error" class="error-container" style="display: none;">
-            <div class="error-content">
-                <i class="fas fa-exclamation-triangle"></i>
-                <h2>Node Not Found</h2>
-                <p id="errorMessage">The requested node could not be found.</p>
-                <a href="index.html" class="btn-primary">
-                    <i class="fas fa-home"></i> Back to Home
+        <!-- Node lookup: the page itself without ?node=, and the recovery state when a node can't be shown.
+             profile.js sets the copy for each case. -->
+        <section id="nodeLookup" class="np-lookup" aria-labelledby="lookupTitle" hidden>
+            <h1 id="lookupTitle">Node Profile Lookup</h1>
+            <p id="lookupMessage" class="np-lookup-message">Find any public Lightning node by alias or public key to see its PlebRank, capacity, channels and fees.</p>
+
+            <div id="lookupSearch">
+                <form id="lookupForm" class="search-input-container" role="search" action="profile.html" method="get">
+                    <i class="fas fa-search search-leading-icon" aria-hidden="true"></i>
+                    <input type="text" id="lookupInput" name="node" class="search-input-hero"
+                        placeholder="Search by alias or pubkey..." aria-label="Search nodes by alias or public key"
+                        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lookupSuggestions"
+                        autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+                    <span class="search-shortcut-hint" aria-hidden="true"><kbd>/</kbd></span>
+                    <button type="button" class="search-clear-btn" aria-label="Clear search">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                    <button type="submit" class="search-button" aria-label="Open node profile">
+                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+                    <div id="lookupSuggestions" class="search-suggestions" role="listbox" aria-label="Matching nodes"></div>
+                </form>
+                <p id="lookupStatus" class="np-sr-only" role="status"></p>
+
+                <div class="search-quick-tags" id="lookupChips"></div>
+
+                <p class="np-lookup-foot">
+                    <span id="lookupCount"></span>
+                    <a href="explorer.html">Browse all nodes</a>
+                    <a href="prank.html">PlebRank rankings</a>
+                </p>
+            </div>
+
+            <div class="np-lookup-actions" id="lookupActions" hidden>
+                <button type="button" class="btn btn-primary" id="lookupRetry" hidden>
+                    <i class="fas fa-rotate-right" aria-hidden="true"></i> Try again
+                </button>
+                <a href="index.html" class="btn btn-secondary">
+                    <i class="fas fa-home" aria-hidden="true"></i> Back to Home
                 </a>
             </div>
-        </div>
+        </section>
+        <script>
+            // No node requested: show the lookup at once instead of flashing the profile spinner.
+            if (!(new URLSearchParams(location.search).get('node') || '').trim()) {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('nodeLookup').hidden = false;
+            }
+        </script>
 
         <!-- Profile content -->
         <div id="profileContent" class="profile-container" style="display: none;">
@@ -86,6 +124,9 @@
                         </a>
                         <a id="viewInGraphBtn" href="graph.html" class="np-link" target="_blank" title="Open in the network graph">
                             <i class="fas fa-project-diagram"></i> View in graph
+                        </a>
+                        <a href="profile.html" class="np-link" title="Look up another node by alias or pubkey">
+                            <i class="fas fa-search"></i> Find another node
                         </a>
                     </div>
                 </div>
@@ -218,7 +259,7 @@
     <script src="scripts/app-config.js?v=3.8"></script>
 
     <!-- Profile functionality -->
-    <script type="module" src="scripts/profile.js?v=4.3"></script>
+    <script type="module" src="scripts/profile.js?v=4.4"></script>
 </body>
 
 </html>

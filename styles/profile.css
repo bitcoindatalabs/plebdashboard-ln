@@ -2,37 +2,6 @@
    PROFILE PAGE SPECIFIC STYLES
    ========================================================================== */
 
-/* Error Container */
-.error-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 50vh;
-    text-align: center;
-    padding: 2rem;
-}
-
-.error-content {
-    max-width: 500px;
-}
-
-.error-content i {
-    font-size: 3rem;
-    color: #dc3545;
-    margin-bottom: 1rem;
-}
-
-.error-content h2 {
-    color: var(--text-primary);
-    margin-bottom: 1rem;
-}
-
-.error-content p {
-    color: var(--text-secondary);
-    margin-bottom: 2rem;
-    line-height: 1.5;
-}
-
 /* Profile Container */
 .profile-container {
     width: var(--container-width, 90%);
@@ -1934,7 +1903,7 @@ a.profile-action-btn:hover {
     .np-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .np-kpi:nth-child(4) { border-left: none; }
     .np-kpi:nth-child(n+4) { border-top: 1px solid var(--border-subtle, #EFEBE4); }
-    .np-analysis { grid-template-columns: 1fr; }
+    .np-analysis { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 640px) {
@@ -1944,9 +1913,290 @@ a.profile-action-btn:hover {
     .np-kpi:nth-child(-n+2) { border-top: none; }
     .np-kpi:nth-child(even) { border-left: 1px solid var(--border-subtle, #EFEBE4); }
     .np-kpi-val { font-size: 1.2rem; }
-    .np-position-body { grid-template-columns: 1fr; }
+    .np-position-body { grid-template-columns: minmax(0, 1fr); }
     .np-position-body .radar-svg-container { margin: 0 auto; }
     .np-id-row .node-pubkey { font-size: 0.7rem; }
     /* copy button sits at the right edge here: open the menu leftwards */
     .np-id-row .copy-tooltip { left: auto; right: 0; }
+}
+
+/* ==========================================================================
+   NODE LOOKUP (no ?node=, node not found, load failure). Search box, chips and
+   suggestions reuse the homepage components in main.css; only differences here.
+   ========================================================================== */
+.np-lookup {
+    width: var(--container-width, 90%);
+    max-width: 640px;
+    min-height: 60vh;   /* room for the open suggestion list above the footer */
+    margin: 0 auto;
+    padding: 4rem 0 3rem;
+    text-align: center;
+}
+
+.np-lookup[hidden],
+.np-lookup [hidden] {
+    display: none !important;
+}
+
+.np-lookup h1 {
+    margin: 0 0 0.6rem;
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--secondary);
+    text-wrap: balance;
+}
+
+.np-lookup-message {
+    max-width: 520px;
+    margin: 0 auto 1.6rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+}
+
+.np-lookup .search-input-container {
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 0.15rem 0.3rem 0.15rem 0.85rem;
+}
+
+.np-lookup .search-input-hero {
+    min-width: 0;
+    padding: 0.65rem 0.4rem;
+    font-size: 1rem;    /* under 16px iOS zooms the page on focus */
+    font-family: inherit;
+}
+
+.np-lookup .search-button {
+    padding: 0;
+}
+
+.np-lookup .search-clear-btn {
+    position: static;
+    transform: none;
+    width: 32px;
+    height: 36px;
+    margin-right: 0.25rem;
+}
+
+/* The "/" hint only helps when there is a keyboard and the box isn't focused yet */
+.np-lookup .search-input-container:focus-within .search-shortcut-hint,
+.np-lookup .search-input-hero:not(:placeholder-shown) ~ .search-shortcut-hint {
+    display: none;
+}
+
+@media (hover: none) {
+    .np-lookup .search-shortcut-hint { display: none; }
+}
+
+.np-lookup .search-suggestions {
+    top: calc(100% + 6px);
+    margin: 0;
+    max-height: min(440px, 55vh);
+    border-top: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: left;
+}
+
+.np-lookup .suggestion-item {
+    gap: 1rem;
+    padding: 0.6rem 0.9rem;
+    border-left: 3px solid transparent;
+    text-decoration: none;
+    transition: none;
+}
+
+.np-lookup .suggestion-item:hover,
+.np-lookup .suggestion-item.highlighted {
+    padding-left: 0.9rem;
+    border-left-color: var(--primary);
+}
+
+.np-suggestion-id {
+    flex: 1;
+    min-width: 0;
+}
+
+.np-lookup .suggestion-alias {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.np-lookup .suggestion-item mark,
+.np-lookup .suggestion-item.highlighted mark {
+    padding: 0;
+    background: none;
+    color: var(--primary-dark);
+    font-weight: 700;
+}
+
+.np-lookup .suggestion-rank,
+.np-lookup .suggestion-item.highlighted .suggestion-rank {
+    flex-shrink: 0;
+    padding: 0.05rem 0.45rem;
+    font-size: 0.74rem;
+    background: var(--bg-secondary);
+    color: var(--primary-dark);
+}
+
+.np-suggestion-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.6rem;
+    margin-top: 0.1rem;
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+}
+
+.np-lookup .suggestion-pubkey {
+    font-size: 0.74rem;
+}
+
+.np-suggestion-stale {
+    font-style: italic;
+}
+
+.np-suggestion-stats {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    align-items: flex-end;
+    font-size: 0.76rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
+}
+
+.np-suggestion-stats strong {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.np-suggestion-note {
+    padding: 0.85rem 1rem;
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+}
+
+.np-lookup .search-quick-tags {
+    min-height: 1.9rem;     /* reserved while the data loads, so the links below don't jump */
+    align-content: flex-start;
+    margin-top: 0.9rem;
+}
+
+.np-lookup .quick-tag-chip {
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.8rem;
+    text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.np-lookup-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3rem 1.1rem;
+    margin: 1rem 0 0;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+.np-lookup-foot a {
+    color: var(--primary-dark);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.np-lookup-foot a:hover {
+    text-decoration: underline;
+}
+
+.np-lookup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1.75rem;
+}
+
+.np-lookup-actions .btn {
+    padding: 0.55rem 1.1rem;
+    font-size: 0.86rem;
+    font-family: inherit;
+}
+
+.np-lookup a:focus-visible,
+.np-lookup button:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.np-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .np-lookup { padding: 1rem 0 2rem; }
+    .np-lookup .search-quick-tags { min-height: 4.7rem; }
+    .np-lookup h1 { font-size: 1.6rem; }
+    .np-lookup .quick-tag-chip { padding: 0.4rem 0.85rem; }
+    .np-links { flex-wrap: wrap; }
+}
+
+/* ==========================================================================
+   DARK TOKENS. main.css sets light values on :root after the shared stylesheet, which
+   cancels that stylesheet's [data-theme="dark"]. This restores it for this page.
+   Nothing on the site sets data-theme yet, so it stays inactive until a toggle does.
+   ========================================================================== */
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --primary: #E8916B;
+    --primary-hover: #F0A585;
+    --primary-dark: #F0A585;
+    --primary-light: rgba(232, 145, 107, 0.12);
+    --primary-border: rgba(232, 145, 107, 0.32);
+    --primary-wash-hover: rgba(232, 145, 107, 0.2);
+    --secondary: #FDF6E3;
+    --bg-primary: #05070A;
+    --bg-secondary: #171B23;
+    --bg-tertiary: #212733;
+    --surface: #0D0F14;
+    --surface-hover: #12151C;
+    --text-primary: #FDF6E3;
+    --text-secondary: #94A3B8;
+    --text-muted: #7C8A9E;
+    --border: rgba(253, 246, 227, 0.14);
+    --border-color: rgba(253, 246, 227, 0.14);
+    --border-subtle: rgba(253, 246, 227, 0.08);
+    --ghibli-sage: #7CC4A4;
+    --ghibli-sage-bg: rgba(124, 196, 164, 0.12);
+    --ghibli-sage-border: rgba(124, 196, 164, 0.3);
+    --ghibli-madder: #E58A87;
+    --ghibli-madder-bg: rgba(229, 138, 135, 0.12);
+    --ghibli-amber: #E0B25C;
+    --ghibli-amber-bg: rgba(224, 178, 92, 0.12);
+    --ghibli-amber-border: rgba(224, 178, 92, 0.3);
+    --ghibli-slate: #8DB8D4;
+    --ghibli-slate-bg: rgba(141, 184, 212, 0.12);
+    --ghibli-slate-border: rgba(141, 184, 212, 0.3);
+    --ghibli-heather: #B9A0DC;
+    --ghibli-heather-bg: rgba(185, 160, 220, 0.12);
+    --ghibli-heather-border: rgba(185, 160, 220, 0.3);
+    --bdl-subnav-bg: #0D0F14;
 }
