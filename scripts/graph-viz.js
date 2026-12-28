@@ -1,3 +1,13 @@
+
+function escapeHtml(val) {
+    return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 // =============================================================================
 // ATTRIBUTE MAPPING - Converts shortened names to original names for UX
 // =============================================================================
@@ -821,7 +831,7 @@ async function initVisualization(jsonFile) {
             const graphContainer = document.getElementById('graph-container');
             if (graphContainer) {
                 graphContainer.innerHTML = 
-                    `<div style="padding: 20px; color: red;">Error loading data: ${error.message}</div>`;
+                    `<div style="padding: 20px; color: red;">Error loading data: ${escapeHtml(error.message)}</div>`;
             }
             throw error;
         });
@@ -870,13 +880,13 @@ function createTooltipManager(tooltipElement) {
         }
                 
         return `
-            <div><strong>${nodeAttributes.label}</strong></div>
+            <div><strong>${escapeHtml(nodeAttributes.label)}</strong></div>
             ${bridgeInfo}
 
-            <div>Capacity: ${attrs.totalCapacity}</div>
-            <div>Channels: ${attrs.totalChannels}</div>
-            <div>Pleb Rank: ${attrs.plebRank}</div>
-            <div>Type: ${attrs.nodeType || 'Unknown'}</div>
+            <div>Capacity: ${escapeHtml(attrs.totalCapacity)}</div>
+            <div>Channels: ${escapeHtml(attrs.totalChannels)}</div>
+            <div>Pleb Rank: ${escapeHtml(attrs.plebRank)}</div>
+            <div>Type: ${escapeHtml(attrs.nodeType || 'Unknown')}</div>
 
         `;
     }
@@ -907,7 +917,7 @@ function createTooltipManager(tooltipElement) {
                     <div style="margin-bottom: 4px;">
                         <div><strong>Channel ${index + 1}</strong></div>
                         <div style="margin-left: 8px;">Capacity: ${formatCapacity(channel.capacity)}</div>
-                        <div style="margin-left: 8px;">Birth Tx: ${birthTx}</div>
+                        <div style="margin-left: 8px;">Birth Tx: ${escapeHtml(birthTx)}</div>
                     </div>
                 `;
             });
@@ -924,14 +934,14 @@ function createTooltipManager(tooltipElement) {
             if (channels && Array.isArray(channels) && channels.length > 0) {
                 birthTx = channels[0].birth_tx || 'N/A';
             }
-            channelInfo = `<div>Birth Tx: ${birthTx}</div>`;
+            channelInfo = `<div>Birth Tx: ${escapeHtml(birthTx)}</div>`;
         }
         
         return `
             <div><strong>Channel</strong></div>
             ${bridgeInfo}
-            <div>From: ${sourceNode.label}</div>
-            <div>To: ${targetNode.label}</div>
+            <div>From: ${escapeHtml(sourceNode.label)}</div>
+            <div>To: ${escapeHtml(targetNode.label)}</div>
             <div>Capacity: ${formatCapacity(attrs.capacity)}</div>
             ${channelInfo}
         `;
@@ -999,7 +1009,7 @@ function createSidebarManager() {
         // Cluster information
         let clusterInfo = '';
         if (attrs.cluster !== undefined && attrs.cluster !== null) {
-            clusterInfo = `<div><span class="info-label">Cluster:</span> ${attrs.cluster}</div>`;
+            clusterInfo = `<div><span class="info-label">Cluster:</span> ${escapeHtml(attrs.cluster)}</div>`;
         }
         
         // Closed channels
@@ -1011,11 +1021,11 @@ function createSidebarManager() {
         // Entity & Role information (available in ghigh and gfree)
         let entityInfo = '';
         if (attrs.entity) {
-            entityInfo = `<div><span class="info-label">Entity:</span> <strong style="color: var(--ghibli-slate, #2C5672);">${attrs.entity}</strong></div>`;
+            entityInfo = `<div><span class="info-label">Entity:</span> <strong style="color: var(--ghibli-slate, #2C5672);">${escapeHtml(attrs.entity)}</strong></div>`;
         }
         let roleInfo = '';
         if (attrs.role) {
-            roleInfo = `<div><span class="info-label">Role:</span> <em>${attrs.role}</em></div>`;
+            roleInfo = `<div><span class="info-label">Role:</span> <em>${escapeHtml(attrs.role)}</em></div>`;
         }
 
         const pubKey = attrs.pubKey || nodeAttributes.pub_key || nodeAttributes.id || '';
@@ -1023,7 +1033,7 @@ function createSidebarManager() {
         const profileLink = pubKey ? `profile.html?node=${encodeURIComponent(pubKey)}` : '#';
 
         document.getElementById('node-info').innerHTML = `
-            <div class="info-title">${nodeLabel}</div>
+            <div class="info-title">${escapeHtml(nodeLabel)}</div>
             <div class="info-content">
                 ${pubKey ? `
                 <div class="node-profile-action" style="margin-bottom: 14px;">
@@ -1034,15 +1044,15 @@ function createSidebarManager() {
                 ${clusterInfo}
                 ${entityInfo}
                 ${roleInfo}
-                <div><span class="info-label">Type:</span> ${attrs.nodeType || 'Unknown'}</div>
-                <div><span class="info-label">Total Capacity:</span> ${attrs.totalCapacity}</div>
-                <div><span class="info-label">Total Channels:</span> ${attrs.totalChannels}</div>
+                <div><span class="info-label">Type:</span> ${escapeHtml(attrs.nodeType || 'Unknown')}</div>
+                <div><span class="info-label">Total Capacity:</span> ${escapeHtml(attrs.totalCapacity)}</div>
+                <div><span class="info-label">Total Channels:</span> ${escapeHtml(attrs.totalChannels)}</div>
                 ${closedChannelsInfo}
-                <div><span class="info-label">Pleb Rank:</span> ${attrs.plebRank}</div>
-                <div><span class="info-label">Capacity Rank:</span> ${attrs.capacityRank}</div>
-                <div><span class="info-label">Channels Rank:</span> ${attrs.channelsRank}</div>
-                <div><span class="info-label">Public Key:</span> ${pubKey ? `<a href="${profileLink}" style="color: var(--primary); text-decoration: underline; word-break: break-all;" title="View node profile">${attrs.pubKey || pubKey}</a>` : (attrs.pubKey || 'N/A')}</div>
-                <div><span class="info-label">Birth Transaction:</span> ${attrs.birthTx || 'N/A'}</div>
+                <div><span class="info-label">Pleb Rank:</span> ${escapeHtml(attrs.plebRank)}</div>
+                <div><span class="info-label">Capacity Rank:</span> ${escapeHtml(attrs.capacityRank)}</div>
+                <div><span class="info-label">Channels Rank:</span> ${escapeHtml(attrs.channelsRank)}</div>
+                <div><span class="info-label">Public Key:</span> ${pubKey ? `<a href="${profileLink}" style="color: var(--primary); text-decoration: underline; word-break: break-all;" title="View node profile">${escapeHtml(attrs.pubKey || pubKey)}</a>` : escapeHtml(attrs.pubKey || 'N/A')}</div>
+                <div><span class="info-label">Birth Transaction:</span> ${escapeHtml(attrs.birthTx || 'N/A')}</div>
                 ${bridgeInfo}
                 <div style="margin-top: 10px;"><span class="info-label">Channel Categories:</span></div>
                 ${categoryCountsHtml}
@@ -1061,14 +1071,14 @@ function createSidebarManager() {
             bridgeInfo = `
                 <div style="margin-top: 10px; padding: 10px; background: rgba(176, 176, 176, 0.1); border-left: 3px solid #B0B0B0;">
                     <div style="font-weight: bold; color: #B0B0B0;">🌉 Critical Bridge Channel</div>
-                    <div><span class="info-label">Connects Clusters:</span> ${attrs.connectsClusters || 'N/A'}</div>
+                    <div><span class="info-label">Connects Clusters:</span> ${escapeHtml(attrs.connectsClusters || 'N/A')}</div>
                 </div>
             `;
         } else if (attrs.isBridgeChannel) {
             bridgeInfo = `
                 <div style="margin-top: 10px; padding: 10px; background: rgba(200, 200, 200, 0.1); border-left: 3px solid #C8C8C8;">
                     <div style="font-weight: bold; color: #C8C8C8;">🌉 Bridge Channel</div>
-                    <div><span class="info-label">Connects Clusters:</span> ${attrs.connectsClusters || 'N/A'}</div>
+                    <div><span class="info-label">Connects Clusters:</span> ${escapeHtml(attrs.connectsClusters || 'N/A')}</div>
                 </div>
             `;
         }
@@ -1087,7 +1097,7 @@ function createSidebarManager() {
                     <div style="margin-bottom: 8px;">
                         <div style="font-weight: bold;">Channel ${index + 1}</div>
                         <div><span class="info-label">Capacity:</span> ${formatCapacity(channel.capacity)}</div>
-                        <div><span class="info-label">Birth Tx:</span> ${birthTx}</div>
+                        <div><span class="info-label">Birth Tx:</span> ${escapeHtml(birthTx)}</div>
                     </div>
                 `;
             });
@@ -1104,14 +1114,14 @@ function createSidebarManager() {
             if (channels && Array.isArray(channels) && channels.length > 0) {
                 birthTx = channels[0].birth_tx || 'N/A';
             }
-            channelDetailsInfo = `<div><span class="info-label">Birth Transaction:</span> ${birthTx}</div>`;
+            channelDetailsInfo = `<div><span class="info-label">Birth Transaction:</span> ${escapeHtml(birthTx)}</div>`;
         }
 
         document.getElementById('edge-info').innerHTML = `
             <div class="info-title">Channel Details</div>
             <div class="info-content">
-                <div><span class="info-label">From:</span> ${sourceNode.label}</div>
-                <div><span class="info-label">To:</span> ${targetNode.label}</div>
+                <div><span class="info-label">From:</span> ${escapeHtml(sourceNode.label)}</div>
+                <div><span class="info-label">To:</span> ${escapeHtml(targetNode.label)}</div>
                 <div><span class="info-label">Capacity:</span> ${formatCapacity(attrs.capacity)}</div>
                 ${channelDetailsInfo}
                 ${bridgeInfo}

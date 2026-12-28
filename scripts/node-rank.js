@@ -1,5 +1,14 @@
 import { parquetRead } from 'https://cdn.jsdelivr.net/npm/hyparquet@1.17.1/+esm';
 
+function escapeHtml(val) {
+    return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 // Global function to copy pub key to clipboard with visual feedback
 function copyPubKey(pubKey, element) {
     if (!pubKey) return;
@@ -507,7 +516,8 @@ class DataTableManager {
                 icon = 'fa-coins';
             }
 
-            return `<span class="type-pill ${pillClass}" title="${type} Node"><i class="fas ${icon}"></i> ${type}</span>`;
+            const safeType = escapeHtml(type);
+            return `<span class="type-pill ${pillClass}" title="${safeType} Node"><i class="fas ${icon}"></i> ${safeType}</span>`;
         }).join(' ');
     }
 
@@ -608,13 +618,16 @@ class DataTableManager {
                         const hasEntity = node.entity && node.entity.trim() !== '' && node.entity.toLowerCase() !== aliasText.toLowerCase();
                         const pk = node.pub_key || '';
 
+                        const safeAlias = escapeHtml(aliasText);
+                        const safePk = escapeHtml(pk);
+                        const safeEntity = escapeHtml(node.entity);
                         td.innerHTML = `
                             <div class="alias-wrapper">
                                 <div class="alias-line">
-                                    <a href="profile.html?node=${encodeURIComponent(pk)}" class="alias-link" title="Open node page">${aliasText}</a>
-                                    ${pk ? `<button type="button" class="pk-copy" onclick="copyPubKey('${pk}', this)" title="Copy pubkey ${pk}"><i class="far fa-copy"></i></button>` : ''}
+                                    <a href="profile.html?node=${encodeURIComponent(pk)}" class="alias-link" title="Open node page">${safeAlias}</a>
+                                    ${pk ? `<button type="button" class="pk-copy" data-pubkey="${safePk}" onclick="copyPubKey(this.dataset.pubkey, this)" title="Copy pubkey ${safePk}"><i class="far fa-copy"></i></button>` : ''}
                                 </div>
-                                ${hasEntity ? `<span class="entity-sublabel" title="Operator">${node.entity}</span>` : ''}
+                                ${hasEntity ? `<span class="entity-sublabel" title="Operator">${safeEntity}</span>` : ''}
                             </div>
                         `;
                         break;
@@ -652,9 +665,10 @@ class DataTableManager {
                         td.classList.add('pubkey-cell');
                         const pk = node.pub_key || '';
                         const shortPk = pk ? `${pk.substring(0, 6)}...${pk.substring(pk.length - 4)}` : '-';
+                        const safePk = escapeHtml(pk);
                         td.innerHTML = `
-                            <button type="button" class="pubkey-pill" onclick="copyPubKey('${pk}', this)" title="Click to copy pubkey: ${pk}">
-                                <span>${shortPk}</span>
+                            <button type="button" class="pubkey-pill" data-pubkey="${safePk}" onclick="copyPubKey(this.dataset.pubkey, this)" title="Click to copy pubkey: ${safePk}">
+                                <span>${escapeHtml(shortPk)}</span>
                                 <i class="far fa-copy copy-icon"></i>
                             </button>
                         `;
@@ -755,7 +769,7 @@ class DataTableManager {
             loading.innerHTML = `
                 <div class="error-notice">
                     <i class="fas fa-exclamation-triangle"></i>
-                    <p>${message}</p>
+                    <p>${escapeHtml(message)}</p>
                 </div>
             `;
             loading.style.display = 'flex';

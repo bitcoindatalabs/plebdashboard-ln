@@ -1,5 +1,14 @@
 import { parquetRead } from 'https://cdn.jsdelivr.net/npm/hyparquet@1.17.1/+esm';
 
+function escapeHtml(val) {
+    return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 class NodeExplorerManager {
     constructor() {
         this.allNodes = [];
@@ -525,13 +534,13 @@ class NodeExplorerManager {
     }
 
     createFeaturedNodeCard(node, rank) {
-        const alias = node.alias || 'Unknown Node';
-        const nodeType = node.node_type || 'Unknown';
+        const alias = escapeHtml(node.alias || 'Unknown Node');
+        const nodeType = escapeHtml(node.node_type || 'Unknown');
         const plebRank = node.pleb_rank ? `#${Number(node.pleb_rank).toLocaleString()}` : 'N/A';
         const channels = node.total_channels ? Number(node.total_channels).toLocaleString() : 'N/A';
         const pubkey = node.pub_key || '';
-        const comment = node.comment || '';
-        const capacity = node.ftotal_capacity || 'N/A';
+        const comment = escapeHtml(node.comment || '');
+        const capacity = escapeHtml(node.ftotal_capacity || 'N/A');
 
         return `
             <a href="profile.html?node=${encodeURIComponent(pubkey)}" class="node-card">
@@ -566,13 +575,13 @@ class NodeExplorerManager {
     }
 
     createNodeCard(node, rank) {
-        const alias = node.alias || 'Unknown Node';
-        const nodeType = node.node_type || 'Unknown';
+        const alias = escapeHtml(node.alias || 'Unknown Node');
+        const nodeType = escapeHtml(node.node_type || 'Unknown');
         const channels = node.total_channels ? Number(node.total_channels).toLocaleString() : 'N/A';
-        const capacity = node.ftotal_capacity || 'N/A';
+        const capacity = escapeHtml(node.ftotal_capacity || 'N/A');
         const pubkey = node.pub_key || '';
         const plebRank = node.pleb_rank ? `#${Number(node.pleb_rank).toLocaleString()}` : 'N/A';
-        const capTier = node.node_cap_tier || 'Unknown';
+        const capTier = escapeHtml(node.node_cap_tier || 'Unknown');
 
         if (this.currentView === 'list') {
             return `
@@ -714,7 +723,7 @@ class NodeExplorerManager {
             loadingState.innerHTML = `
                 <div class="loading-content">
                     <i class="fas fa-exclamation-triangle" style="color: #dc3545;"></i>
-                    <p>${message}</p>
+                    <p>${escapeHtml(message)}</p>
                 </div>
             `;
         }

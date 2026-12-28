@@ -1,5 +1,14 @@
 import * as echarts from 'https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.esm.min.js';
 
+function escapeHtml(val) {
+    return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 class ChannelsTreemapManager {
     constructor() {
         this.chartInstance = null;
@@ -95,9 +104,9 @@ class ChannelsTreemapManager {
             tooltip: {
                 formatter: (info) => {
                     const d = info.data;
-                    if (!d.capacity) return d.name;
+                    if (!d.capacity) return escapeHtml(d.name);
                     let aliasStr = d.alias_1 && d.alias_2 ? `${d.alias_1} ↔ ${d.alias_2}` : (d.alias_1 || d.alias_2 || '');
-                    return `<b>${aliasStr}</b><br/>Capacity: ${this.formatCapacityShort(d.capacity)}`;
+                    return `<b>${escapeHtml(aliasStr)}</b><br/>Capacity: ${this.formatCapacityShort(d.capacity)}`;
                 }
             },
             series: [{

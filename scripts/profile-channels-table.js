@@ -1,5 +1,14 @@
 import { parquetRead } from 'https://cdn.jsdelivr.net/npm/hyparquet@1.17.1/+esm';
 
+function escapeHtml(val) {
+    return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 class ChannelsTableManager {
     constructor() {
         this.tableContainer = null;
@@ -196,8 +205,8 @@ class ChannelsTableManager {
         const myPolicy = this.parsePolicy(isNode1 ? channel.node1_policy : channel.node2_policy);
         const peerPolicy = this.parsePolicy(isNode1 ? channel.node2_policy : channel.node1_policy);
         const chanLink = channel.channel_id
-            ? `<a href="https://mempool.space/lightning/channel/${channel.channel_id}" target="_blank" rel="noopener noreferrer" title="Open on mempool.space">${channel.birth_tx || channel.channel_id}</a>`
-            : (channel.birth_tx || '-');
+            ? `<a href="https://mempool.space/lightning/channel/${encodeURIComponent(channel.channel_id)}" target="_blank" rel="noopener noreferrer" title="Open on mempool.space">${escapeHtml(channel.birth_tx || channel.channel_id)}</a>`
+            : escapeHtml(channel.birth_tx || '-');
         return `
             <td class="capacity-cell">${this.formatCapacity(channel.capacity)}</td>
             <td class="birth-tx-cell">${chanLink}</td>
@@ -208,9 +217,10 @@ class ChannelsTableManager {
     }
 
     peerCell(group) {
+        const safeAlias = escapeHtml(group.peerAlias);
         return group.peerPubkey
-            ? `<a href="profile.html?node=${encodeURIComponent(group.peerPubkey)}" class="peer-link" title="Open this peer's profile">${group.peerAlias}</a>`
-            : group.peerAlias;
+            ? `<a href="profile.html?node=${encodeURIComponent(group.peerPubkey)}" class="peer-link" title="Open this peer's profile">${safeAlias}</a>`
+            : safeAlias;
     }
 
     renderTable(nodePubKey) {
@@ -554,7 +564,7 @@ class ChannelsTableManager {
             container.innerHTML = `
                 <div class="error-message">
                     <i class="fas fa-exclamation-triangle"></i>
-                    <p>${message}</p>
+                    <p>${escapeHtml(message)}</p>
                     <small>Check browser console for details</small>
                 </div>
             `;

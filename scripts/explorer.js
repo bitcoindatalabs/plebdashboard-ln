@@ -1,5 +1,14 @@
 import { parquetRead } from 'https://cdn.jsdelivr.net/npm/hyparquet@1.17.1/+esm';
 
+function escapeHtml(val) {
+    return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 // Global copy pubkey helper
 function copyPubKey(pubKey, element) {
     if (!pubKey) return;
@@ -425,7 +434,7 @@ class UnifiedExplorer {
         } catch (err) {
             console.error('Error loading nodes data:', err);
             if (loading) {
-                loading.innerHTML = `<div class="error-notice"><i class="fas fa-exclamation-triangle"></i><p>Failed to load nodes data: ${err.message}</p></div>`;
+                loading.innerHTML = `<div class="error-notice"><i class="fas fa-exclamation-triangle"></i><p>Failed to load nodes data: ${escapeHtml(err.message)}</p></div>`;
             }
         }
     }
@@ -571,7 +580,7 @@ class UnifiedExplorer {
             else if (lower.includes('routing')) { c = 'pill-routing'; icon = 'fa-route'; }
             else if (lower.includes('wallet')) { c = 'pill-wallet'; icon = 'fa-wallet'; }
             else if (lower.includes('payment')) { c = 'pill-payment'; icon = 'fa-credit-card'; }
-            return `<span class="type-pill ${c}"><i class="fas ${icon}"></i> ${clean}</span>`;
+            return `<span class="type-pill ${c}"><i class="fas ${icon}"></i> ${escapeHtml(clean)}</span>`;
         }).join(' ');
     }
 
@@ -618,17 +627,20 @@ class UnifiedExplorer {
                 const card = document.createElement('div');
                 card.className = 'node-card';
                 const tier = this.getTier(node.pleb_rank);
+                const safeAlias = escapeHtml(node.alias);
+                const safeEntity = escapeHtml(node.entity);
+                const safePk = escapeHtml(node.pub_key);
                 const entityTag = node.entity && node.entity.toLowerCase() !== node.alias.toLowerCase() ? `
-                    <span class="node-entity-tag" title="Verified Operator: ${node.entity}">
-                        <i class="fas fa-building"></i> ${node.entity}
+                    <span class="node-entity-tag" title="Verified Operator: ${safeEntity}">
+                        <i class="fas fa-building"></i> ${safeEntity}
                     </span>
                 ` : '';
 
                 card.innerHTML = `
                     <div class="node-card-header">
                         <div class="node-identity">
-                            <a href="profile.html?node=${encodeURIComponent(node.pub_key)}" class="node-alias" title="${node.alias}">
-                                ${node.alias}
+                            <a href="profile.html?node=${encodeURIComponent(node.pub_key)}" class="node-alias" title="${safeAlias}">
+                                ${safeAlias}
                             </a>
                             ${entityTag}
                         </div>
@@ -661,7 +673,7 @@ class UnifiedExplorer {
                             ${this.renderTypePills(node.node_type)}
                         </div>
                         <div class="node-card-actions">
-                            <button type="button" class="action-btn-mini" onclick="window.explorerApp.openNodeChannels('${node.pub_key}')" title="Inspect this node's channels">
+                            <button type="button" class="action-btn-mini" data-pubkey="${safePk}" onclick="window.explorerApp.openNodeChannels(this.dataset.pubkey)" title="Inspect this node's channels">
                                 <i class="fas fa-bolt"></i> Channels
                             </button>
                             <a href="node-comparison.html?nodes=${encodeURIComponent(node.alias)}" class="action-btn-mini" title="Compare this node">
@@ -685,12 +697,15 @@ class UnifiedExplorer {
                 row.className = 'node-list-row';
                 const tier = this.getTier(node.pleb_rank);
 
+                const safeAlias = escapeHtml(node.alias);
+                const safeEntity = escapeHtml(node.entity);
+                const safePk = escapeHtml(node.pub_key);
                 row.innerHTML = `
                     <div style="display: flex; align-items: center; gap: 1rem; min-width: 200px;">
                         <span class="rank-pill" style="min-width: 45px;">#${node.pleb_rank}</span>
                         <div>
-                            <a href="profile.html?node=${encodeURIComponent(node.pub_key)}" class="node-alias" style="font-size: 0.95rem;">${node.alias}</a>
-                            ${node.entity ? `<div class="node-entity-tag" style="font-size: 0.68rem; margin-top: 2px;">${node.entity}</div>` : ''}
+                            <a href="profile.html?node=${encodeURIComponent(node.pub_key)}" class="node-alias" style="font-size: 0.95rem;">${safeAlias}</a>
+                            ${node.entity ? `<div class="node-entity-tag" style="font-size: 0.68rem; margin-top: 2px;">${safeEntity}</div>` : ''}
                         </div>
                     </div>
                     <div style="display: flex; align-items: center; gap: 1.5rem;">
@@ -698,7 +713,7 @@ class UnifiedExplorer {
                         <div style="min-width: 90px; text-align: right;"><strong>${this.formatCapacity(node.total_capacity)}</strong></div>
                         <div style="min-width: 70px; text-align: right;"><strong>${node.total_channels}</strong> ch</div>
                         <div style="min-width: 80px; text-align: right;">${Math.round(node.avg_fee_rate)} ppm</div>
-                        <button type="button" class="action-btn-mini" onclick="window.explorerApp.openNodeChannels('${node.pub_key}')">Channels</button>
+                        <button type="button" class="action-btn-mini" data-pubkey="${safePk}" onclick="window.explorerApp.openNodeChannels(this.dataset.pubkey)">Channels</button>
                         <a href="profile.html?node=${encodeURIComponent(node.pub_key)}" class="action-btn-mini"><i class="fas fa-chevron-right"></i></a>
                     </div>
                 `;
@@ -825,7 +840,7 @@ class UnifiedExplorer {
         } catch (err) {
             console.error('Error loading channels data:', err);
             if (loading) {
-                loading.innerHTML = `<div class="error-notice"><i class="fas fa-exclamation-triangle"></i><p>Failed to load channels data: ${err.message}</p></div>`;
+                loading.innerHTML = `<div class="error-notice"><i class="fas fa-exclamation-triangle"></i><p>Failed to load channels data: ${escapeHtml(err.message)}</p></div>`;
             }
         }
     }
@@ -994,7 +1009,7 @@ class UnifiedExplorer {
                     </span>
                 </td>
                 <td>
-                    <a href="profile.html?node=${encodeURIComponent(c.node1_pub)}" class="alias-link" style="font-weight: 700;">${c.alias_1}</a>
+                    <a href="profile.html?node=${encodeURIComponent(c.node1_pub)}" class="alias-link" style="font-weight: 700;">${escapeHtml(c.alias_1)}</a>
                     <div class="policy-box">
                         ${p1.disabled ? '<span class="policy-disabled">Disabled</span>' : `
                             <span class="policy-fee">${p1.fee_rate_ppm} ppm <span class="policy-ppm">(${p1.fee_base_msat} msat base)</span></span>
@@ -1005,7 +1020,7 @@ class UnifiedExplorer {
                     ⇄
                 </td>
                 <td>
-                    <a href="profile.html?node=${encodeURIComponent(c.node2_pub)}" class="alias-link" style="font-weight: 700;">${c.alias_2}</a>
+                    <a href="profile.html?node=${encodeURIComponent(c.node2_pub)}" class="alias-link" style="font-weight: 700;">${escapeHtml(c.alias_2)}</a>
                     <div class="policy-box">
                         ${p2.disabled ? '<span class="policy-disabled">Disabled</span>' : `
                             <span class="policy-fee">${p2.fee_rate_ppm} ppm <span class="policy-ppm">(${p2.fee_base_msat} msat base)</span></span>
@@ -1013,7 +1028,7 @@ class UnifiedExplorer {
                     </div>
                 </td>
                 <td>
-                    <span class="sub-rank-tag" style="font-family: monospace;">${c.channel_id || '-'}</span>
+                    <span class="sub-rank-tag" style="font-family: monospace;">${escapeHtml(c.channel_id || '-')}</span>
                 </td>
             `;
             tbody.appendChild(tr);

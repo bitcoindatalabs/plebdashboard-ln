@@ -1,5 +1,14 @@
 import { parquetRead } from 'https://cdn.jsdelivr.net/npm/hyparquet@1.17.1/+esm';
 
+function escapeHtml(val) {
+    return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 class NodeComparisonManager {
     constructor() {
         this.nodesData = [];
@@ -408,12 +417,12 @@ class NodeComparisonManager {
             card.className = 'node-card';
             card.innerHTML = `
                 <div class="node-header">
-                    <h3>${node.alias || 'Unknown Node'}</h3>
+                    <h3>${escapeHtml(node.alias || 'Unknown Node')}</h3>
                     <div class="node-meta">
-                        <span class="first-seen">Since ${firstSeenYear}</span>
+                        <span class="first-seen">Since ${escapeHtml(firstSeenYear)}</span>
                         <div class="node-pubkey">
-                            <span>${connectAddress.substring(0, 8)}...</span>
-                            <button class="copy-btn" data-text="${connectAddress}" title="Copy connect address">
+                            <span>${escapeHtml(connectAddress.substring(0, 8))}...</span>
+                            <button class="copy-btn" data-text="${escapeHtml(connectAddress)}" title="Copy connect address">
                                 <i class="fas fa-copy"></i>
                             </button>
                         </div>
@@ -426,7 +435,7 @@ class NodeComparisonManager {
                     </div>
                     <div class="detail-row">
                         <span class="label">Capacity:</span>
-                        <span class="value">${node.ftotal_capacity || this.formatCapacity(node.total_capacity)}</span>
+                        <span class="value">${escapeHtml(node.ftotal_capacity || this.formatCapacity(node.total_capacity))}</span>
                     </div>
                     <div class="detail-row">
                         <span class="label">PlebRank:</span>
@@ -599,7 +608,7 @@ class NodeComparisonManager {
                     formatter: (params) => {
                         if (!params.value || !params.data.actualRanks) return '';
                         const indicatorNames = metricNames;
-                        let tooltip = `<strong style="font-size: 14px; color: ${params.color}">${params.name}</strong><br/>`;
+                        let tooltip = `<strong style="font-size: 14px; color: ${escapeHtml(params.color)}">${escapeHtml(params.name)}</strong><br/>`;
                         params.data.actualRanks.forEach((rank, idx) => {
                             tooltip += `${indicatorNames[idx]}: <strong>#${rank.toLocaleString()}</strong><br/>`;
                         });
@@ -774,10 +783,10 @@ class NodeComparisonManager {
                 formatter: (params) => {
                     const nodeIndex = params[0].dataIndex;
                     const node = this.nodesData[nodeIndex];
-                    let tooltip = `<strong>${node.alias || `Node ${nodeIndex + 1}`}</strong><br/>`;
+                    let tooltip = `<strong>${escapeHtml(node.alias || `Node ${nodeIndex + 1}`)}</strong><br/>`;
                     params.forEach(param => {
                         if (param.value > 0) {
-                            tooltip += `${param.seriesName}: <strong>${param.value}</strong><br/>`;
+                            tooltip += `${escapeHtml(param.seriesName)}: <strong>${escapeHtml(param.value)}</strong><br/>`;
                         }
                     });
                     return tooltip;
@@ -894,9 +903,9 @@ class NodeComparisonManager {
                 formatter: (params) => {
                     const binIndex = params[0].dataIndex;
                     const binLabel = this.createChannelSizeHistogram([])[binIndex]?.label || '';
-                    let tooltip = `<strong>${binLabel}</strong><br/>`;
+                    let tooltip = `<strong>${escapeHtml(binLabel)}</strong><br/>`;
                     params.forEach(param => {
-                        tooltip += `${param.seriesName}: <strong>${param.value}</strong> channels<br/>`;
+                        tooltip += `${escapeHtml(param.seriesName)}: <strong>${escapeHtml(param.value)}</strong> channels<br/>`;
                     });
                     return tooltip;
                 }
@@ -1105,13 +1114,15 @@ class NodeComparisonManager {
             const aliasHighlighted = this.highlightMatch(alias, searchTerm);
             const pubkeyDisplay = pubkey.substring(0, 16) + '...';
             
+            const safePk = escapeHtml(pubkey);
+            const safeInputId = escapeHtml(inputId);
             return `
-                <div class="suggestion-item" data-pubkey="${pubkey}" onclick="window.nodeComparisonManager.selectSuggestion('${pubkey}', '${inputId}')">
+                <div class="suggestion-item" data-pubkey="${safePk}" data-input-id="${safeInputId}" onclick="window.nodeComparisonManager.selectSuggestion(this.dataset.pubkey, this.dataset.inputId)">
                     <div class="suggestion-main">
                         <span class="suggestion-alias">${aliasHighlighted}</span>
-                        ${rank ? `<span class="suggestion-rank">${rank}</span>` : ''}
+                        ${rank ? `<span class="suggestion-rank">${escapeHtml(rank)}</span>` : ''}
                     </div>
-                    <span class="suggestion-pubkey">${pubkeyDisplay}</span>
+                    <span class="suggestion-pubkey">${escapeHtml(pubkeyDisplay)}</span>
                 </div>
             `;
         }).join('');
@@ -1121,10 +1132,19 @@ class NodeComparisonManager {
     }
 
     highlightMatch(text, searchTerm) {
-        if (!searchTerm || !text) return text;
-        
-        const regex = new RegExp(`(${searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
-        return text.replace(regex, '<mark>$1</mark>');
+        const raw = String(text ?? '');
+        if (!searchTerm || !raw) return escapeHtml(raw);
+        const regex = new RegExp(searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+        let out = '';
+        let last = 0;
+        let m;
+        while ((m = regex.exec(raw)) !== null) {
+            if (m[0].length === 0) break;
+            out += escapeHtml(raw.slice(last, m.index));
+            out += `<mark>${escapeHtml(m[0])}</mark>`;
+            last = m.index + m[0].length;
+        }
+        return out + escapeHtml(raw.slice(last));
     }
 
     hideSuggestions(inputId) {
@@ -1164,9 +1184,9 @@ class NodeComparisonManager {
     formatBirthTx(node) {
         if (node.birth_chan) {
             const chanId = node.birth_chan;
-            return `<a href="https://mempool.space/lightning/channel/${chanId}" target="_blank" rel="noopener noreferrer">${node.birth_tx || chanId}</a>`;
+            return `<a href="https://mempool.space/lightning/channel/${encodeURIComponent(chanId)}" target="_blank" rel="noopener noreferrer">${escapeHtml(node.birth_tx || chanId)}</a>`;
         }
-        return node.birth_tx || '-';
+        return escapeHtml(node.birth_tx || '-');
     }
 
     formatNumber(num) {

@@ -1,5 +1,14 @@
 import { parquetRead } from 'https://cdn.jsdelivr.net/npm/hyparquet@1.17.1/+esm';
 
+function escapeHtml(val) {
+    return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 // Function to copy pub key to clipboard
 function copyPubKey(pubKey, element) {
     navigator.clipboard.writeText(pubKey).then(() => {
@@ -491,8 +500,8 @@ class ChannelExplorerManager {
                 const td = document.createElement('td');
 
                 if (key === 'peer') {
-                    const alias1 = channel.alias_1 || 'Unknown';
-                    const alias2 = channel.alias_2 || 'Unknown';
+                    const alias1 = escapeHtml(channel.alias_1 || 'Unknown');
+                    const alias2 = escapeHtml(channel.alias_2 || 'Unknown');
                     const pubkey1 = channel.node1_pub;
                     const pubkey2 = channel.node2_pub;
                     td.innerHTML = `
@@ -507,7 +516,7 @@ class ChannelExplorerManager {
                 } else if (key === 'birth_tx') {
                     const channelId = channel.channel_id;
                     if (channelId) {
-                        td.innerHTML = `<a href="https://mempool.space/lightning/channel/${channelId}" target="_blank" rel="noopener noreferrer" class="alias-link">${value || 'N/A'}</a>`;
+                        td.innerHTML = `<a href="https://mempool.space/lightning/channel/${encodeURIComponent(channelId)}" target="_blank" rel="noopener noreferrer" class="alias-link">${escapeHtml(value || 'N/A')}</a>`;
                     } else {
                         td.textContent = value || 'N/A';
                     }
@@ -523,11 +532,11 @@ class ChannelExplorerManager {
                         <div class="status-breakdown">
                             <div class="status-row ${node1Status === 'Active' ? 'active' : node1Status === 'Disabled' ? 'disabled' : ''}">
                                 <span class="status-label">Node 1:</span>
-                                <span class="status-value">${node1Status}</span>
+                                <span class="status-value">${escapeHtml(node1Status)}</span>
                             </div>
                             <div class="status-row ${node2Status === 'Active' ? 'active' : node2Status === 'Disabled' ? 'disabled' : ''}">
                                 <span class="status-label">Node 2:</span>
-                                <span class="status-value">${node2Status}</span>
+                                <span class="status-value">${escapeHtml(node2Status)}</span>
                             </div>
                         </div>
                     `;
@@ -657,7 +666,7 @@ class ChannelExplorerManager {
             loading.innerHTML = `
                 <div class="loading-content">
                     <i class="fas fa-exclamation-triangle" style="color: #dc3545;"></i>
-                    <p>${message}</p>
+                    <p>${escapeHtml(message)}</p>
                 </div>
             `;
         }

@@ -1,3 +1,13 @@
+
+function escapeHtml(val) {
+    return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 const HYPARQUET_URL = 'https://cdn.jsdelivr.net/npm/hyparquet@1.17.1/+esm';
 const PROFILE_URL = 'https://lightning.bitcoindatalabs.org/profile.html';
 
@@ -493,7 +503,7 @@ class NodeProfileManager {
         const entityBadge = document.getElementById('nodeEntityBadge');
         if (entityBadge) {
             if (node.entity) {
-                entityBadge.innerHTML = `<i class="fas fa-building"></i> ${node.entity}`;
+                entityBadge.innerHTML = `<i class="fas fa-building"></i> ${escapeHtml(node.entity)}`;
                 entityBadge.style.display = 'inline-flex';
             } else {
                 entityBadge.style.display = 'none';
@@ -584,7 +594,7 @@ class NodeProfileManager {
         if (birthTxEl) {
             if (node.birth_chan) {
                 const chanId = node.birth_chan;
-                birthTxEl.innerHTML = `<a href="https://mempool.space/lightning/channel/${chanId}" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">${node.birth_tx || chanId}</a>`;
+                birthTxEl.innerHTML = `<a href="https://mempool.space/lightning/channel/${encodeURIComponent(chanId)}" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: underline;">${escapeHtml(node.birth_tx || chanId)}</a>`;
             } else {
                 birthTxEl.textContent = node.birth_tx || '-';
             }
@@ -677,7 +687,8 @@ class NodeProfileManager {
                 icon = 'fa-coins';
             }
 
-            return `<span class="type-pill ${pillClass}" title="${type} Node"><i class="fas ${icon}"></i> ${type}</span>`;
+            const safeType = escapeHtml(type);
+            return `<span class="type-pill ${pillClass}" title="${safeType} Node"><i class="fas ${icon}"></i> ${safeType}</span>`;
         }).join(' ');
     }
 
@@ -1069,7 +1080,7 @@ class NodeProfileManager {
 
     async loadChannelsManager() {
         try {
-            const { default: ChannelsTreemapManager } = await import('./profile-channels.js');
+            const { default: ChannelsTreemapManager } = await import('./profile-channels.js?v=4.1');
             return new ChannelsTreemapManager();
         } catch (error) {
             console.error('Failed to load channels manager:', error);
@@ -1080,7 +1091,7 @@ class NodeProfileManager {
     async loadChannelsTableManager() {
         try {
             console.log('NodeProfileManager: Importing profile-channels-table.js...');
-            const { default: ChannelsTableManager } = await import('./profile-channels-table.js?v=4.0');
+            const { default: ChannelsTableManager } = await import('./profile-channels-table.js?v=4.1');
             console.log('NodeProfileManager: ChannelsTableManager imported successfully');
             const manager = new ChannelsTableManager();
             console.log('NodeProfileManager: ChannelsTableManager instance created');
