@@ -40,3 +40,11 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  indexnow:
+    needs: [build-and-deploy]
+    uses: bitcoindatalabs/.github/.github/workflows/indexnow-ping.yml@main
+    with:
+      host: "lightning.bitcoindatalabs.org"
+      sitemap_url: "https://lightning.bitcoindatalabs.org/sitemap.xml"
+      delay_seconds: 15
