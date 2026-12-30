@@ -2,6 +2,8 @@
 
 > Open-source Lightning Network explorer, node rankings (PlebRank), graph centrality metrics, channel fee policies, and weekly/monthly on-chain channel close reports built from daily public gossip and chain data.
 
+- [Lightning Network Statistics](https://lightning.bitcoindatalabs.org/stats/): Live public network capacity, active nodes, channels, aggregate client implementation share (LND, CLN, LDK, Eclair), and empirical benchmarks
+- [Top Operators & Node Profiles](https://lightning.bitcoindatalabs.org/nodes/): Pre-rendered telemetry pages for major Lightning operators, exchanges, LSPs, wallets, and top PlebRank hubs (`/nodes/<pubkey>/`)
 - [Lightning Network Explorer](https://lightning.bitcoindatalabs.org/): Search public Lightning nodes by alias or pubkey, live network capacity, channel counts, and node spotlight
 - [PlebRank Node Rankings](https://lightning.bitcoindatalabs.org/prank.html): Composite Lightning node rankings combining capacity, channels, betweenness, eigenvector, weighted degree, and PageRank centrality
 - [Node & Channel Explorer](https://lightning.bitcoindatalabs.org/explorer.html): Filter public Lightning routing nodes and active liquidity corridors by capacity, channels, and fee policies

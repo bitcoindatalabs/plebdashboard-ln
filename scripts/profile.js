@@ -484,6 +484,11 @@ class NodeProfileManager {
             const label = node.alias ? (node.alias + " (" + node.pub_key.slice(0, 10) + "…)") : node.pub_key.slice(0, 16);
             document.title = label + " – Lightning Node Profile | Bitcoin Data Labs";
             this.setCanonical(PROFILE_URL + "?node=" + encodeURIComponent(node.pub_key));
+            fetch('static_nodes.json').then(r => r.ok ? r.json() : []).then(list => {
+                if (Array.isArray(list) && list.includes(node.pub_key)) {
+                    this.setCanonical("https://lightning.bitcoindatalabs.org/nodes/" + encodeURIComponent(node.pub_key) + "/");
+                }
+            }).catch(() => {});
         }
         
         // Node Type Badges
