@@ -1,0 +1,11 @@
+# Lightning Network Intelligence — Bitcoin Data Labs
+
+> Open-source Lightning Network explorer, node rankings (PlebRank), graph centrality metrics, channel fee policies, and weekly/monthly on-chain channel close reports built from daily public gossip and chain data.
+
+- [Lightning Network Explorer](https://lightning.bitcoindatalabs.org/): Search public Lightning nodes by alias or pubkey, live network capacity, channel counts, and node spotlight
+- [PlebRank Node Rankings](https://lightning.bitcoindatalabs.org/prank.html): Composite Lightning node rankings combining capacity, channels, betweenness, eigenvector, weighted degree, and PageRank centrality
+- [Node & Channel Explorer](https://lightning.bitcoindatalabs.org/explorer.html): Filter public Lightning routing nodes and active liquidity corridors by capacity, channels, and fee policies
+- [Node Topology Comparison](https://lightning.bitcoindatalabs.org/node-comparison.html): Side-by-side comparison of Lightning routing nodes
+- [Lightning Weekly & Monthly Reports](https://lightning.bitcoindatalabs.org/reports.html): On-chain channel opens, mutual vs. force closes, and net liquidity flows
+- [Interactive Lightning Graph Visualization](https://bitcoindatalabs.org/ln-graph-viz/): Full network topology visualizer
+- [Lightning Research Papers](https://bitcoindatalabs.org/research.html): Peer-cited arXiv studies on Lightning client diversity (arXiv:2610.20952), patch lag (arXiv:2610.30350), and 974k force-close costs (arXiv:2611.16311)

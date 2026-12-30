@@ -1,0 +1,5 @@
+# Bitcoin Data Labs — Lightning Network Intelligence. All search and AI crawlers welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://lightning.bitcoindatalabs.org/sitemap.xml
