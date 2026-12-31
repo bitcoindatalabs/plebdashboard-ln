@@ -14,7 +14,7 @@ export const LN_DATA_BASE = resolveBase();
 
 export function lnDataUrl(relPath) {
     const p = String(relPath || "");
-    if (/^https?:\/\//i.test(p)) return p;
+    if (p.startsWith("http://") || p.startsWith("https://")) return p;
     const clean = p.replace(/^(\.?\/)?data\//, "");
     return LN_DATA_BASE + clean;
 }

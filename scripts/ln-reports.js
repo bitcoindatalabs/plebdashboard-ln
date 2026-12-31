@@ -54,7 +54,7 @@ async function show({ type, id }) {
     }
     const entry = manifest[type].find((e) => e.id === id);
     if (!entry) throw new Error(`No ${type} report "${id}" in the archive`);
-    const snap = await loadJSON(entry.path);
+    const snap = await loadJSON(lnDataUrl(entry.path));
     if (snap.type !== type || snap.id !== id) throw new Error(`${entry.path} holds ${snap.type} ${snap.id}, expected ${type} ${id}`);
     report.innerHTML = type === 'weekly' ? renderWeekly(snap) : renderMonthly(snap);
     mountCharts();
