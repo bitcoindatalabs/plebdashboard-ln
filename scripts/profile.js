@@ -10,7 +10,6 @@ function escapeHtml(val) {
 }
 
 const HYPARQUET_URL = 'https://cdn.jsdelivr.net/npm/hyparquet@1.17.1/+esm';
-const PROFILE_URL = 'https://lightning.bitcoindatalabs.org/profile.html';
 
 // Columns the lookup needs; the other 45 are only decoded for a full profile.
 const LOOKUP_COLUMNS = ['pub_key', 'alias', 'entity', 'pleb_rank', 'total_channels', 'total_capacity',
@@ -381,10 +380,10 @@ class NodeProfileManager {
         this.setupChannelSwitcher();
     }
 
-    // /profile.html without ?node=: an indexable lookup page, usable while the node index loads
+    // /profile.html without ?node=: the lookup page, usable while the node index loads. profile.html is noindex;
+    // the pages meant for search are the static /nodes/<pubkey>/ ones.
     async initLookup() {
         document.title = 'Lightning Node Lookup – Search by Alias or Pubkey | Bitcoin Data Labs';
-        this.setCanonical(PROFILE_URL);
         this.showLookup();
         const lookup = this.createLookup();
         // On touch devices autofocus would open the keyboard over the chips
@@ -457,16 +456,6 @@ class NodeProfileManager {
         return rows;
     }
 
-    setCanonical(href) {
-        let canon = document.querySelector('link[rel="canonical"]');
-        if (!canon) {
-            canon = document.createElement('link');
-            canon.rel = 'canonical';
-            document.head.appendChild(canon);
-        }
-        canon.href = href;
-    }
-
     populateProfile() {
         const node = this.nodeData;
         const TOTAL_NODES = 10000;
@@ -480,16 +469,10 @@ class NodeProfileManager {
         safeSet('nodeAlias', node.alias || 'Unknown Node');
         safeSet('nodePubkey', node.pub_key || 'Unknown');
 
-        // Dynamic per-node SEO title & self-canonical (consolidates alias queries onto pub_key)
+        // Per-node title for the tab, history and bookmarks
         if (node.pub_key) {
             const label = node.alias ? (node.alias + " (" + node.pub_key.slice(0, 10) + "…)") : node.pub_key.slice(0, 16);
             document.title = label + " – Lightning Node Profile | Bitcoin Data Labs";
-            this.setCanonical(PROFILE_URL + "?node=" + encodeURIComponent(node.pub_key));
-            fetch('static_nodes.json').then(r => r.ok ? r.json() : []).then(list => {
-                if (Array.isArray(list) && list.includes(node.pub_key)) {
-                    this.setCanonical("https://lightning.bitcoindatalabs.org/nodes/" + encodeURIComponent(node.pub_key) + "/");
-                }
-            }).catch(() => {});
         }
         
         // Node Type Badges
@@ -1130,13 +1113,9 @@ class NodeProfileManager {
         document.getElementById('lookupActions').hidden = false;
     }
 
-    // ?node= matches nothing: explain why, keep the page out of the index, offer the search
+    // ?node= matches nothing: explain why, offer the search
     showNotFound(rows) {
         document.title = 'Node Not Found – Lightning Node Lookup | Bitcoin Data Labs';
-        const robots = document.createElement('meta');
-        robots.name = 'robots';
-        robots.content = 'noindex, follow';
-        document.head.appendChild(robots);
 
         const lookup = this.createLookup();
         lookup.setRows(rows);
@@ -1157,8 +1136,7 @@ class NodeProfileManager {
         this.showLookup();
     }
 
-    // The data didn't load, which says nothing about the node: no noindex here, or a network blip
-    // while a crawler renders the page would drop a valid profile from the index.
+    // The data didn't load, which says nothing about the node: offer a retry, don't call it missing.
     showLoadFailure() {
         this.setLookupCopy("Couldn't load node data", 'The node data did not download. Check your connection and try again.');
         document.getElementById('lookupSearch').hidden = true;
