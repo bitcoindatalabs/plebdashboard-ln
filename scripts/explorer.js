@@ -1,3 +1,4 @@
+import { lnDataUrl, LN_DATA_BASE } from './data-url.js?v=1';
 import { parquetRead } from 'https://cdn.jsdelivr.net/npm/hyparquet@1.17.1/+esm';
 
 function escapeHtml(val) {
@@ -360,8 +361,8 @@ class UnifiedExplorer {
 
         try {
             const [typesResp, parquetResp] = await Promise.all([
-                fetch('data/ln_node_types.json').catch(() => null),
-                fetch('data/node_profile.parquet')
+                fetch(lnDataUrl('data/ln_node_types.json')).catch(() => null),
+                fetch(lnDataUrl('data/node_profile.parquet'))
             ]);
 
             if (typesResp && typesResp.ok) {
@@ -791,7 +792,7 @@ class UnifiedExplorer {
         if (loading) loading.style.display = 'flex';
 
         try {
-            const resp = await fetch('data/channel_profile.parquet');
+            const resp = await fetch(lnDataUrl('data/channel_profile.parquet'));
             if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
             const buffer = await resp.arrayBuffer();
 

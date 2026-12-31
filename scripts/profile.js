@@ -1,3 +1,4 @@
+import { lnDataUrl, LN_DATA_BASE } from './data-url.js?v=1';
 
 function escapeHtml(val) {
     return String(val ?? "")
@@ -432,7 +433,7 @@ class NodeProfileManager {
 
     async loadNodeTypes() {
         try {
-            const response = await fetch('data/ln_node_types.json');
+            const response = await fetch(lnDataUrl('data/ln_node_types.json'));
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             this.nodeTypes = await response.json();
         } catch (error) {
@@ -445,7 +446,7 @@ class NodeProfileManager {
     async loadNodeRows(columns) {
         const [{ parquetRead }, file] = await Promise.all([
             import(HYPARQUET_URL),
-            fetch('data/node_profile.parquet').then(response => {
+            fetch(lnDataUrl('data/node_profile.parquet')).then(response => {
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 return response.arrayBuffer();
             })

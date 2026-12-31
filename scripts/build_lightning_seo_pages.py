@@ -455,10 +455,31 @@ def main() -> int:
     ignore = shutil.ignore_patterns(".git", ".github", "_site", ".DS_Store", "*.pyc", "__pycache__")
     shutil.copytree(repo_root, out_dir, ignore=ignore)
 
+    import os, tempfile, urllib.request
+    data_base = os.environ.get("LN_DATA_BASE", "https://bitcoindatalabs.org/lightning-data/data/").rstrip("/") + "/"
+    local_override = os.environ.get("LN_DATA_LOCAL_DIR")
+    tmp_ctx = tempfile.TemporaryDirectory(prefix="bdl_ln_seo_")
+    tmp_dir = Path(tmp_ctx.name)
+
+    def resolve_asset(rel: str) -> Path:
+        if local_override:
+            cand = Path(local_override) / rel
+            if cand.is_file():
+                return cand
+        local_repo = repo_root / "data" / rel
+        if local_repo.is_file():
+            return local_repo
+        dest = tmp_dir / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        req = urllib.request.Request(data_base + rel, headers={"User-Agent": "bitcoindatalabs-seo-builder/1.0"})
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            dest.write_bytes(resp.read())
+        return dest
+
     con = duckdb.connect()
-    np_pq = str(repo_root / "data" / "node_profile.parquet")
-    ch_pq = str(repo_root / "data" / "channel_profile.parquet")
-    snap = json.loads((repo_root / "data" / "daily_snapshot.json").read_text(encoding="utf-8"))
+    np_pq = str(resolve_asset("node_profile.parquet"))
+    ch_pq = str(resolve_asset("channel_profile.parquet"))
+    snap = json.loads(resolve_asset("daily_snapshot.json").read_text(encoding="utf-8"))
     as_of = str(snap.get("as_of") or dt.date.today().isoformat())
 
     # Wave 1 quality-gated nodes: named operators (ch>=3) UNION top 50 PlebRank nodes

@@ -1,3 +1,4 @@
+import { lnDataUrl, LN_DATA_BASE } from './data-url.js?v=1';
 import { parquetRead } from 'https://cdn.jsdelivr.net/npm/hyparquet@1.17.1/+esm';
 
 function escapeHtml(val) {
@@ -44,7 +45,7 @@ class ChannelsTableManager {
             
             // Load channel data
             console.log('ChannelsTableManager: Fetching parquet data...');
-            const arrayBuffer = await this.fetchParquet('data/channel_profile.parquet');
+            const arrayBuffer = await this.fetchParquet(lnDataUrl('data/channel_profile.parquet'));
             console.log('ChannelsTableManager: Parquet data loaded, size:', arrayBuffer.byteLength);
             
             return new Promise((resolve, reject) => {

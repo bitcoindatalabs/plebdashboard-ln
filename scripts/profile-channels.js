@@ -1,3 +1,4 @@
+import { lnDataUrl, LN_DATA_BASE } from './data-url.js?v=1';
 import * as echarts from 'https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.esm.min.js';
 
 function escapeHtml(val) {
@@ -40,7 +41,7 @@ class ChannelsTreemapManager {
 
         // Lazy load hyparquet only if needed
         const { parquetRead } = await import('https://cdn.jsdelivr.net/npm/hyparquet@1.17.1/+esm');
-        const arrayBuffer = await this.fetchParquet('data/channel_profile.parquet');
+        const arrayBuffer = await this.fetchParquet(lnDataUrl('data/channel_profile.parquet'));
         
         return new Promise((resolve, reject) => {
             parquetRead({

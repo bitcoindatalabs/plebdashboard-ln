@@ -1,3 +1,4 @@
+import { lnDataUrl, LN_DATA_BASE } from './data-url.js?v=1';
 import { parquetRead } from 'https://cdn.jsdelivr.net/npm/hyparquet@1.17.1/+esm';
 
 function escapeHtml(val) {
@@ -55,7 +56,7 @@ class NodeComparisonManager {
     async loadAllNodeData() {
         try {
             console.log('Loading all node data...');
-            const response = await fetch('data/node_rank.parquet');
+            const response = await fetch(lnDataUrl('data/node_rank.parquet'));
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             
             const arrayBuffer = await response.arrayBuffer();
@@ -309,7 +310,7 @@ class NodeComparisonManager {
     }
 
     async loadNodeData() {
-        const response = await fetch('data/node_profile.parquet');
+        const response = await fetch(lnDataUrl('data/node_profile.parquet'));
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const buffer = await response.arrayBuffer();
 
@@ -341,7 +342,7 @@ class NodeComparisonManager {
     }
 
     async loadRankData() {
-        const response = await fetch('data/node_rank.parquet');
+        const response = await fetch(lnDataUrl('data/node_rank.parquet'));
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const buffer = await response.arrayBuffer();
 
@@ -370,7 +371,7 @@ class NodeComparisonManager {
     }
 
     async loadChannelData() {
-        const response = await fetch('data/channel_profile.parquet');
+        const response = await fetch(lnDataUrl('data/channel_profile.parquet'));
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const buffer = await response.arrayBuffer();
 

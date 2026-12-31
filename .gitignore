@@ -2,3 +2,6 @@
 *.pyc
 __pycache__/
 .DS_Store
+
+# Data is served from https://bitcoindatalabs.org/lightning-data/data/
+data/

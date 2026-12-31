@@ -1,3 +1,4 @@
+import { lnDataUrl, LN_DATA_BASE } from './data-url.js?v=1';
 // Screenshot canvas for the LN Weekly / LN Monthly social images (report-card.html), captured locally by
 // python/automation/shared/lightning/report_cards.py. Three fixed 1200x675 slides per report, drawn by the same
 // renderer as reports.html (ln-report-render.js), so the website and the images are one design.
@@ -36,7 +37,7 @@ async function init() {
         const type = ['weekly', 'monthly'].find((t) => q.get(t));
         if (!type) throw new Error('report-card.html needs ?weekly=<id> or ?monthly=<id>');
         const id = q.get(type);
-        const path = `data/reports/${type}/${encodeURIComponent(id)}.json`;
+        const path = lnDataUrl(`reports/${type}/${encodeURIComponent(id)}.json`);
         const res = await fetch(path, { cache: 'no-cache' });
         if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
         const snap = await res.json();

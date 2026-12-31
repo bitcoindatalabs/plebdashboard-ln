@@ -814,7 +814,7 @@ async function initVisualization(jsonFile) {
     await destroyVisualization();
 
     // Load the JSON data
-    return fetch(jsonFile)
+    return fetch(window.lnDataUrl ? window.lnDataUrl(jsonFile) : jsonFile)
         .then(response => {
             if (!response.ok) {
                 throw new Error(`Failed to load ${jsonFile}: ${response.status} ${response.statusText}`);

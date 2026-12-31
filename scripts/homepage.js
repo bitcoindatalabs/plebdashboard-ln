@@ -1,3 +1,4 @@
+import { lnDataUrl, LN_DATA_BASE } from './data-url.js?v=1';
 import { parquetRead } from 'https://cdn.jsdelivr.net/npm/hyparquet@1.17.1/+esm';
 
 class HomepageManager {
@@ -24,7 +25,7 @@ class HomepageManager {
 
     async loadNodeData() {
         try {
-            const response = await fetch('data/node_rank.parquet');
+            const response = await fetch(lnDataUrl('data/node_rank.parquet'));
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             
             const arrayBuffer = await response.arrayBuffer();
@@ -533,24 +534,37 @@ class HomepageManager {
             .replace(/'/g, '&#039;');
     }
 
+    async getSnapshotData() {
+        if (this.snapshotData) return this.snapshotData;
+        try {
+            const res = await fetch(lnDataUrl('data/daily_snapshot.json'));
+            if (res.ok) {
+                this.snapshotData = await res.json();
+                return this.snapshotData;
+            }
+        } catch (_) {}
+        const fallback = await fetch(lnDataUrl('data/weekly_snapshots/latest.json'));
+        if (!fallback.ok) throw new Error(`HTTP ${fallback.status}`);
+        this.snapshotData = await fallback.json();
+        return this.snapshotData;
+    }
+
     async loadNetworkPulse() {
         const pulseContainer = document.getElementById('networkPulse');
         if (!pulseContainer) return;
 
         try {
-            const response = await fetch('data/weekly_snapshots/latest.json');
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            const data = await response.json();
+            const data = await this.getSnapshotData();
             const metrics = data.metrics || {};
 
             // 1. Active Nodes (Nodes with Confirmed Open Channels)
-            const activeNodes = metrics.active_nodes ? metrics.active_nodes.toLocaleString() : '12,534';
-            const deltaNodes = metrics.delta_nodes_7d !== undefined ? metrics.delta_nodes_7d : 0;
+            const activeNodes = metrics.active_nodes ? metrics.active_nodes.toLocaleString() : '13,889';
+            const deltaNodes = metrics.delta_nodes_7d !== undefined ? metrics.delta_nodes_7d : (metrics.new_nodes_7d || 0);
             const nodesDeltaStr = deltaNodes >= 0 ? `+${deltaNodes.toLocaleString()} (7d)` : `${deltaNodes.toLocaleString()} (7d)`;
             const nodesClass = deltaNodes >= 0 ? 'positive' : 'negative';
 
             // 2. Active Channels (Verified On-Chain Open Channels)
-            const activeChannels = metrics.active_channels ? metrics.active_channels.toLocaleString() : '33,561';
+            const activeChannels = metrics.active_channels ? metrics.active_channels.toLocaleString() : '36,765';
             const deltaChannels = metrics.delta_channels_7d !== undefined ? metrics.delta_channels_7d : (metrics.new_channels_7d || 0);
             const channelsDeltaStr = deltaChannels >= 0 ? `+${deltaChannels.toLocaleString()} (7d)` : `${deltaChannels.toLocaleString()} (7d)`;
             const channelsClass = deltaChannels >= 0 ? 'positive' : 'negative';
@@ -558,7 +572,7 @@ class HomepageManager {
             // 3. Network Capacity
             const capBtc = metrics.total_capacity_sats
                 ? Math.round(metrics.total_capacity_sats / 1e8).toLocaleString()
-                : '3,721';
+                : (metrics.total_capacity_btc ? Math.round(metrics.total_capacity_btc).toLocaleString() : '3,251');
             const deltaCapBtc = metrics.delta_capacity_btc_7d !== undefined ? metrics.delta_capacity_btc_7d : 0;
             const capDeltaStr = deltaCapBtc >= 0
                 ? `+${Math.round(deltaCapBtc).toLocaleString()} BTC (7d)`
@@ -610,23 +624,21 @@ class HomepageManager {
 
     async loadWeeklyVelocity() {
         try {
-            const response = await fetch('data/weekly_snapshots/latest.json');
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            const data = await response.json();
+            const data = await this.getSnapshotData();
             this.weeklyData = data;
             const metrics = data.metrics || {};
 
             // 1. Update 3 Top Stats
             const newChannelsEl = document.getElementById('velNewChannels');
             if (newChannelsEl) {
-                const deltaChans = metrics.delta_channels_7d !== undefined ? metrics.delta_channels_7d : (metrics.new_channels_7d || 994);
-                newChannelsEl.textContent = `+${deltaChans.toLocaleString()}`;
+                const deltaChans = metrics.delta_channels_7d !== undefined ? metrics.delta_channels_7d : (metrics.new_channels_7d || 0);
+                newChannelsEl.textContent = deltaChans >= 0 ? `+${deltaChans.toLocaleString()}` : deltaChans.toLocaleString();
             }
 
             const newCapEl = document.getElementById('velNewCapacity');
             if (newCapEl) {
-                const deltaCap = metrics.delta_capacity_btc_7d !== undefined ? Math.round(metrics.delta_capacity_btc_7d) : 412;
-                newCapEl.textContent = `+${deltaCap.toLocaleString()} BTC`;
+                const deltaCap = metrics.delta_capacity_btc_7d !== undefined ? Math.round(metrics.delta_capacity_btc_7d) : 0;
+                newCapEl.textContent = deltaCap >= 0 ? `+${deltaCap.toLocaleString()} BTC` : `${deltaCap.toLocaleString()} BTC`;
             }
 
             const medCapEl = document.getElementById('velMedianCap');
@@ -767,7 +779,7 @@ class HomepageManager {
 
     async loadDailySpotlight() {
         try {
-            const response = await fetch('data/spotlight_nodes.json');
+            const response = await fetch(lnDataUrl('data/spotlight_nodes.json'));
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             this.spotlightNodes = await response.json();
             this.activeSpotlightIndex = 0;

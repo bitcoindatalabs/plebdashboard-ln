@@ -1,3 +1,4 @@
+import { lnDataUrl, LN_DATA_BASE } from './data-url.js?v=1';
 import { parquetRead } from 'https://cdn.jsdelivr.net/npm/hyparquet@1.17.1/+esm';
 
 function escapeHtml(val) {
@@ -263,11 +264,11 @@ class DataTableManager {
         try {
             // Load both ln_node_types.json and node_rank.parquet in parallel
             const [typesResponse, parquetResponse] = await Promise.all([
-                fetch('data/ln_node_types.json').catch(e => {
+                fetch(lnDataUrl('data/ln_node_types.json')).catch(e => {
                     console.warn('Failed to fetch ln_node_types.json:', e);
                     return null;
                 }),
-                fetch('data/node_rank.parquet')
+                fetch(lnDataUrl('data/node_rank.parquet'))
             ]);
 
             if (typesResponse && typesResponse.ok) {

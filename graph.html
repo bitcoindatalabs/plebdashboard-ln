@@ -184,10 +184,10 @@
     <!-- Bitcoin Data Labs App Components -->
     <script src="https://bitcoindatalabs.org/components/app-components.js" onerror="this.onerror=null;this.src='https://sorukumar.github.io/Bitcoin-Data-Labs/components/app-components.js'"></script>
     <!-- App Configuration -->
-    <script src="scripts/app-config.js?v=3.7"></script>
+    <script src="scripts/app-config.js?v=5.0"></script>
 
     <!-- Load visualization engine -->
-    <script src="scripts/graph-viz.js?v=1.1"></script>
+    <script src="scripts/graph-viz.js?v=5.0"></script>
     
     <script>
         // Dataset configuration
@@ -225,7 +225,7 @@
 
             // Check if node is in gfree.json (fastest: 100 nodes)
             try {
-                const resFree = await fetch('data/graph/gfree.json');
+                const resFree = await fetch(window.lnDataUrl('data/graph/gfree.json'));
                 if (resFree.ok) {
                     const dataFree = await resFree.json();
                     const hasFree = dataFree.nodes && dataFree.nodes.some(n => 
@@ -241,7 +241,7 @@
 
             // Check if node is in ghigh.json (Highway Network: ~1,400 nodes)
             try {
-                const resHigh = await fetch('data/graph/ghigh.json');
+                const resHigh = await fetch(window.lnDataUrl('data/graph/ghigh.json'));
                 if (resHigh.ok) {
                     const dataHigh = await resHigh.json();
                     const hasHigh = dataHigh.nodes && dataHigh.nodes.some(n => 

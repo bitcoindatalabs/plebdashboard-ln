@@ -1,3 +1,4 @@
+import { lnDataUrl, LN_DATA_BASE } from './data-url.js?v=1';
 import { parquetRead } from 'https://cdn.jsdelivr.net/npm/hyparquet@1.17.1/+esm';
 
 function escapeHtml(val) {
@@ -156,7 +157,7 @@ class ChannelExplorerManager {
     
     async loadChannelData() {
         try {
-            const response = await fetch('data/channel_profile.parquet');
+            const response = await fetch(lnDataUrl('data/channel_profile.parquet'));
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             
             const arrayBuffer = await response.arrayBuffer();

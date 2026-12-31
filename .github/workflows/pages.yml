@@ -3,6 +3,8 @@ name: Deploy Lightning Intelligence to GitHub Pages
 on:
   push:
     branches: ["main"]
+  schedule:
+    - cron: "30 5 * * *"
   workflow_dispatch:
 
 permissions:

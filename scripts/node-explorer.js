@@ -1,3 +1,4 @@
+import { lnDataUrl, LN_DATA_BASE } from './data-url.js?v=1';
 import { parquetRead } from 'https://cdn.jsdelivr.net/npm/hyparquet@1.17.1/+esm';
 
 function escapeHtml(val) {
@@ -108,7 +109,7 @@ class NodeExplorerManager {
 
     async loadNodeData() {
         try {
-            const response = await fetch('data/node_profile.parquet');
+            const response = await fetch(lnDataUrl('data/node_profile.parquet'));
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             
             const arrayBuffer = await response.arrayBuffer();
@@ -137,7 +138,7 @@ class NodeExplorerManager {
 
     async loadFeaturedNodes() {
         try {
-            const response = await fetch('data/featured_node.json');
+            const response = await fetch(lnDataUrl('data/featured_node.json'));
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             
             this.featuredNodes = await response.json();

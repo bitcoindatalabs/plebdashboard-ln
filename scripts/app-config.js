@@ -1,3 +1,13 @@
+// Canonical Lightning data CDN (bitcoindatalabs/lightning-data GitHub Pages, CORS *)
+window.LN_DATA_BASE = (new URLSearchParams(window.location.search).get(local) === 1)
+    ? data/
+    : https://bitcoindatalabs.org/lightning-data/data/;
+window.lnDataUrl = function(relPath) {
+    const p = String(relPath || );
+    if (/^https?:\/\//i.test(p)) return p;
+    return window.LN_DATA_BASE + p.replace(/^(\.?\/)?data\//, );
+};
+
 // Centralized app configuration for PlebDashboard-LN
 const UNIFIED_NAV_LINKS = [
     { name: 'Home', url: 'index.html' },
